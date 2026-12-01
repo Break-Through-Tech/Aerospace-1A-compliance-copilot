@@ -32,10 +32,19 @@ Built by Team Aerospace 1A for the Break Through Tech AI Studio, Fall 2026.
 - Built a **ChromaDB vector store** of 144 documents (100 clause bodies + 44 notes) embedded with
   Qwen3-Embedding-0.6B, with tests that check storage, cosine similarity and repeatable retrieval.
 - Built a **RAG pipeline** that retrieves NASA clauses for each requirement and asks an LLM
-  (`openai/gpt-oss-120b` via Groq) for a verdict, validated with **Pydantic schemas** that require
-  at least one cited clause.
+  (OpenAI `gpt-4.1-mini`) for a review, validated with **Pydantic schemas** and a grounding check
+  on every citation and SRS quote.
 - Implemented the advisor's **Output Contract v1** as Pydantic models and checked them against the
   Data Card's sample report.
+- Built a **tool-calling agent** with three tools (`retrieve_clause`, `check_requirement`,
+  `log_gap`); its verdicts are built by code from validated reviews, so every verdict cites the
+  clauses it was checked against.
+- Added **retries and an LLM answer cache**: a 5-requirement agent demo went from 25 API calls in
+  84 s to 0 calls in 2 s when replayed, with identical verdicts.
+- Generated **JSON and Markdown audit reports** for all 54 requirements, where every verdict links
+  to the full text of the clauses it is based on.
+- Added an **evaluation** of the RAG baseline, the agent and the non-LLM baseline on the advisor's
+  calibration cases (precision, recall, accuracy, citation groundedness).
 
 ---
 
@@ -50,8 +59,8 @@ The project has two stages:
 
 1. **Non-agentic baseline:** a deterministic retrieval pipeline that finds relevant standard clauses
    and judges each requirement, with every verdict citing a clause ID.
-2. **Tool-calling LLM agent** (in progress): an agent with `retrieve_clause`, `check_requirement` and
-   `log_gap` tools that runs the audit and writes JSON and Markdown gap reports.
+2. **Tool-calling LLM agent:** an agent with `retrieve_clause`, `check_requirement` and `log_gap`
+   tools that runs the audit and writes JSON and Markdown audit reports.
 
 See [Challenge-Project-Overview.md](Challenge-Project-Overview.md) for the full brief, success
 criteria and milestones.
@@ -61,9 +70,9 @@ criteria and milestones.
 | Month | Milestone | Status |
 |-------|-----------|--------|
 | September | Data access, clause extraction, triage, non-LLM baseline | ✅ Done |
-| October | Chroma vector store, RAG pipeline, Pydantic schema enforcement | ✅ Done; Output Contract v1 review in progress |
-| November | Tool-calling agent, rate-limit handling, JSON/Markdown reports | 🔄 In progress |
-| December | Benchmark evaluation, error analysis, stretch goals | ⏳ Planned |
+| October | Chroma vector store, RAG pipeline, Pydantic schema enforcement, Output Contract v1 review | ✅ Done |
+| November | Tool-calling agent (#17, #18), retries and caching (#19), JSON/Markdown reports (#20) | ✅ Done |
+| December | Baseline vs. agent evaluation (#21), error analysis (#22), documentation (#23), stretch goals | 🔄 In progress: evaluation code added, results pending |
 
 ---
 
@@ -113,7 +122,7 @@ Details, rules and limits: [docs/baseline.md](docs/baseline.md). Short notebook:
 - The first LLM loop asked for `COMPLIANT` / `NON_COMPLIANT` verdicts. It was replaced by the
   Output Contract review below and removed from the notebook (see git history before `3e50cae`).
 
-### 3. Output Contract v1 review (current pipeline)
+### 3. Output Contract v1 review (the non-agentic RAG baseline)
 
 - Pydantic models (`SRSEvidence`, `NASAReference`, `QualityIssue`, `SWELink`, `RequirementReview`)
   match the advisor's contract, reject fields that aren't in it, and enforce its cross-field rules.
@@ -125,10 +134,59 @@ Details, rules and limits: [docs/baseline.md](docs/baseline.md). Short notebook:
   appear word for word in the SRS.
 - A failed answer is retried up to 3 times; after that the requirement is marked "Not assessed"
   (`UNDETERMINED`) and the run continues.
-- Fixed settings (`openai/gpt-oss-120b` on Groq, temperature 0, seed 42). Every LLM call is logged
-  with the model fingerprint, tokens used and outcome.
+- Fixed settings (OpenAI `gpt-4.1-mini-2025-04-14`, temperature 0, seed 42). Every LLM call is
+  logged with the model fingerprint, tokens used and outcome.
 - A full run saves all 54 reviews to `results/<run name>.jsonl` and can resume if interrupted. A
   comparison cell reports how many decisions change between two runs.
+
+### 4. Tool-calling agent (November, #17 and #18)
+
+- Three tools, each with strict Pydantic input and output schemas, called through `call_tool()`:
+  - `retrieve_clause`: the requirement's text plus the ranked NPR clauses and Handbook passages
+    (no LLM call).
+  - `check_requirement`: runs the unchanged baseline review above, so the comparison with the
+    baseline shows only what the agent adds.
+  - `log_gap`: copies the quality issues from the validated review into the gap log. It takes no
+    gap text from the agent.
+- Tools take a requirement ID, not text, so the agent can't change or invent a requirement.
+- An LLM planner (same model, temperature 0, seed 42) decides which tools to call, for up to 8 turns.
+  Guards stop it from checking a different requirement or checking twice, and code finishes any step
+  it skips.
+- The `RequirementVerdict` is built by code from the validated review, never written by the agent.
+- Architecture diagram and design decisions: [docs/agent_architecture.md](docs/agent_architecture.md).
+
+### 5. API reliability and caching (#19)
+
+- Every LLM request goes through `ReliableCachedClient`. It retries rate limits, timeouts, connection
+  errors and server errors up to 6 times, waiting 2 s and doubling up to 60 s, and follows the API's
+  `Retry-After` when given.
+- Every answer is saved in `notebooks/results/llm_cache/`, named by a SHA-256 fingerprint of the
+  exact request. `LLM_CACHE_MODE` controls it: `"use"` (default: replay saved answers), `"refresh"`
+  (ask again and overwrite) or `"off"` (ask the API, don't touch the cache).
+- The cache is committed, so the saved runs and reports can be replayed without new API calls.
+- `api_usage_summary()` reports API calls, cache hits, retries, waiting time, latency and tokens.
+
+### 6. Audit reports (#20)
+
+- `build_audit_report()` turns the agent's verdicts into an `AuditReport` (metadata, summary,
+  verdicts, cited clauses); `write_audit_report()` saves it as JSON and Markdown in
+  `notebooks/results/reports/`.
+- The Markdown report has summary counts (verdict, issue code, severity), one section per
+  requirement, a gap list, and an appendix with the full text of every cited clause. Every verdict
+  links to its clauses (e.g. `#npr-4-1-2`), and the writer checks that no link is broken.
+- Verdicts use the Output Contract labels (`ACCEPTABLE`, `NEEDS_REVIEW`, `UNDETERMINED`,
+  `NOT_ASSESSED`). They judge whether a requirement is clearly written and traceable, not whether
+  the flight software complies.
+
+### 7. Evaluation (#21)
+
+- Scores three systems on the advisor's 7 answered requirement cases: the RAG baseline, the agent,
+  and the non-LLM baseline (the September keyword rules).
+- Metrics: precision, recall, accuracy and citation groundedness. Groundedness is measured
+  automatically (citations come from the passages sent; quotes match the SRS word for word) and
+  by the team, who mark a blind sheet saying whether each cited clause supports its finding.
+- Both LLM systems run fresh with the cache off, so the agent can't replay the baseline's answers.
+- Results are saved as `notebooks/results/issue21_v1_*` (records, citation sheet, table and chart).
 
 ---
 
@@ -152,6 +210,24 @@ citations grounded; across two runs the verdict was the same for all 52 requirem
 both. Only 7
 cases have answers, so these are a first indication. Details, failure cases and recommendations:
 [docs/rag_baseline_results.md](docs/rag_baseline_results.md).
+
+**Non-LLM baseline on the same 7 cases:** the keyword rules also score precision 100% (5 of 5),
+recall 83% (5 of 6) and accuracy 86% (6 of 7), but they miss a different requirement: REQ-035,
+whose problem uses no listed phrase. The RAG baseline instead misses REQ-043 ("whenever possible").
+The phrase list was written for this SRS, so the rules would likely miss more on a new document.
+
+**Caching (#19):** running the agent on 5 demo requirements took 25 API calls and 84.2 s; replaying
+it from the cache took 0 API calls and 1.7 s, with identical verdicts. Without the cache, repeated
+runs gave different gap and citation counts despite temperature 0 and a fixed seed.
+
+**Full audit report (#20, 2026-12-01):** all 54 requirements: 36 ACCEPTABLE, 17 NEEDS_REVIEW and
+1 NOT_ASSESSED (REQ-030). 39 gaps: 38 quality issues (most often `UNDEFINED_TERM` and
+`ALLOCATION_UNCLEAR`, 9 each), 28 of them needing stakeholder input, plus REQ-030. All 1,724
+clause links resolve. See [audit_report_full.md](notebooks/results/reports/audit_report_full.md)
+and the 5-requirement [demo report](notebooks/results/reports/audit_report_demo.md).
+
+**Baseline vs. agent (#21):** the evaluation code is in the notebook; the results table, chart and
+team-marked citation support will be added after the Colab run.
 
 ---
 
@@ -183,18 +259,27 @@ python scripts/run_baseline.py --benchmark data/benchmark.csv --split test
 3. Add your OpenAI API key as a Colab secret named `OPENAI_API_KEY`. To use Groq instead, set
    `LLM_PROVIDER = "groq"` in the API client cell and add a `GROQ_API_KEY` secret.
 4. Run all cells in order. The September cells extract clauses; the October cells build the vector
-   store and run the RAG pipeline.
+   store and run the RAG pipeline; the November cells build the agent, the cache and the reports;
+   the December cells run the evaluation.
 
 A full run over all 54 requirements takes about 6 minutes with OpenAI. The free Groq tier's
 tokens-per-minute limit is too small for these prompts.
+
+**API cost and the cache.** With the default `LLM_CACHE_MODE = "use"`, requests already in
+`notebooks/results/llm_cache/` are replayed for free. Uncached work costs API calls: about 250 for
+the full 54-requirement report, and about 45 for the evaluation (#21), which always runs with the
+cache off. To measure run-to-run variation (comparing two runs), set `LLM_CACHE_MODE = "off"` first;
+otherwise the second run replays the first and matches it by construction.
 
 ### Repository layout
 
 ```
 ├── Data Card/             Advisor benchmark, Output Contract v1 schema, sample report, validator
 ├── data/                  Starhawk SRS, team observations, processed clause export
-├── docs/baseline.md       Baseline design, rules and outputs
+├── docs/                  baseline.md (non-LLM baseline), rag_baseline_results.md (RAG results),
+│                          agent_architecture.md (agent tools and design)
 ├── notebooks/             Main notebook, TF-IDF baseline notebook, NPR 7150.2D PDF
+│   └── results/           Saved runs and evaluations, llm_cache/ (saved LLM answers), reports/ (audit reports)
 ├── scripts/               run_baseline.py, import_clauses.py
 ├── src/compliance_copilot/  Baseline package (data, retrieval, pipeline, evaluation) and vector_store (Chroma search)
 └── tests/                 pytest suite
@@ -204,14 +289,13 @@ tokens-per-minute limit is too small for these prompts.
 
 ## 🚀 **Next Steps**
 
+- Run the baseline vs. agent evaluation (#21) on Colab, have the team mark the citation sheet, and
+  add the results here.
+- Error analysis (#22) and final documentation and deliverables (#23).
 - Fix the grounding failures and define the issue codes in the prompt, then re-run and re-measure
   (see [docs/rag_baseline_results.md](docs/rag_baseline_results.md)).
 - Ask the advisor to score the 26 holdout cases, and generate `report.json` (#25).
-- Wrap the pipeline in a tool-calling agent (`retrieve_clause`, `check_requirement`, `log_gap`) with
-  caching and batching for rate limits.
-- Generate full JSON and Markdown gap reports.
-- Compare baseline vs. agent and run error analysis; stretch goals include a LangGraph multi-agent
-  version or applying the approach to another standard.
+- Stretch goals: a LangGraph multi-agent version, or applying the approach to another standard.
 
 ---
 
@@ -225,7 +309,7 @@ To be decided, pending Challenge Advisor approval.
 
 - NASA, [NPR 7150.2D: NASA Software Engineering Requirements](https://nodis3.gsfc.nasa.gov/npg_img/N_PR_7150_002D_/N_PR_7150_002D_.pdf)
 - NASA, [NASA-HDBK-2203 §5.09: SRS – Software Requirements Specification](https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695669/5.09+-+SRS+-+Software+Requirements+Specification)
-- [ChromaDB](https://docs.trychroma.com/), [Pydantic](https://docs.pydantic.dev/), [Qwen3-Embedding](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B), [Groq](https://console.groq.com/docs)
+- [ChromaDB](https://docs.trychroma.com/), [Pydantic](https://docs.pydantic.dev/), [Qwen3-Embedding](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B), [OpenAI API](https://platform.openai.com/docs), [Groq](https://console.groq.com/docs)
 
 ---
 
