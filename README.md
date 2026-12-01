@@ -262,6 +262,10 @@ python scripts/run_baseline.py --benchmark data/benchmark.csv --split test
    store and run the RAG pipeline; the November cells build the agent, the cache and the reports;
    the December cells run the evaluation.
 
+**Step-by-step guide:** [docs/colab_run_guide.md](docs/colab_run_guide.md) lists everything you
+have to do by hand: the API key, the file upload, copying in the saved results and cache, which
+names to change, when to switch `LLM_CACHE_MODE`, downloading results and marking the citation sheet.
+
 A full run over all 54 requirements takes about 6 minutes with OpenAI. The free Groq tier's
 tokens-per-minute limit is too small for these prompts.
 
@@ -277,7 +281,7 @@ otherwise the second run replays the first and matches it by construction.
 ├── Data Card/             Advisor benchmark, Output Contract v1 schema, sample report, validator
 ├── data/                  Starhawk SRS, team observations, processed clause export
 ├── docs/                  baseline.md (non-LLM baseline), rag_baseline_results.md (RAG results),
-│                          agent_architecture.md (agent tools and design)
+│                          agent_architecture.md (agent tools and design), colab_run_guide.md (how to run the notebook)
 ├── notebooks/             Main notebook, TF-IDF baseline notebook, NPR 7150.2D PDF
 │   └── results/           Saved runs and evaluations, llm_cache/ (saved LLM answers), reports/ (audit reports)
 ├── scripts/               run_baseline.py, import_clauses.py
