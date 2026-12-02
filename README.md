@@ -19,7 +19,7 @@ Built by Team Aerospace 1A for the Break Through Tech AI Studio, Fall 2026.
 | Prakriti      | TODO           | TODO |
 | Hemadharshini | TODO           | TODO |
 | Yichen        | TODO           | TODO |
-| Leilt         | TODO           | TODO |
+| Leilt Bereda        | @Leilt-Bereda          | TODO |
 
 ---
 
