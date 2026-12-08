@@ -13,12 +13,12 @@ Built by Team Aerospace 1A for the Break Through Tech AI Studio, Fall 2026.
 | Name          | GitHub Handle  | Contribution |
 |---------------|----------------|--------------|
 | Sumehra Saif  | @sum09fairSaif | TODO |
-| Binayak Subedi | TODO          | TODO |
-| Essey Tesfamichael Araya | TODO | TODO |
-| Gabriel       | TODO           | TODO |
-| Prakriti      | TODO           | TODO |
-| Hemadharshini | TODO           | TODO |
-| Yichen        | TODO           | TODO |
+| Binayak Subedi | @Binayak012   | TODO |
+| Essey Tesfamichael Araya | @essey1 | TODO |
+| Gabriel Lopez      | @Gabriel-Lopezz           | TODO |
+| Prakriti Gautam     | @0205prakriti           | TODO |
+| Hemadharshini Sendhilvel | @hemadharshinii-s           | TODO |
+| Yichen Cheng       | @ycheng4-design           | TODO |
 | Leilt Bereda        | @Leilt-Bereda          | TODO |
 
 ---
