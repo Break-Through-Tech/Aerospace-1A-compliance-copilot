@@ -236,6 +236,8 @@ by construction). The agent used 34 LLM requests and 116,861 prompt tokens, agai
 [table](notebooks/results/issue21_v1_comparison.csv) and
 [chart](notebooks/results/issue21_v1_comparison.png).
 
+![Bar chart comparing the RAG baseline, agent and non-LLM phrase screen on precision, recall, accuracy and automatic groundedness](notebooks/results/issue21_v1_comparison.png)
+
 **Team-checked citations:** two team members marked all 33 citations from an earlier evaluation
 run: 23 YES, 10 PARTLY and 0 NO. All 10 phrase-screen citations were YES; of the 23 LLM
 citations, 13 were YES and 10 PARTLY. That run's key wasn't kept, so the baseline and agent can't
