@@ -15,7 +15,7 @@ Built by Team Aerospace 1A for the Break Through Tech AI Studio, Fall 2026.
 | Sumehra Saif  | @sum09fairSaif |   TODO       |
 | Binayak Subedi | @Binayak012   | TODO |
 | Essey Tesfamichael Araya | @essey1 | TF-IDF, Initial Output Schema, Error Analysis, Documentation |
-| Gabriel Lopez      | @Gabriel-Lopezz           | TODO |
+| Gabriel Lopez      | @Gabriel-Lopezz           | Data cleanup and validation, ChromaDB storage, implementing embedding model, Documentation |
 | Prakriti Gautam     | @0205prakriti           | Data Triage, ChromaDB Retrieval (`retrieve(query, k)`), GitHub Issues & Project Board, Documentation |
 | Hemadharshini Sendhilvel | @hemadharshinii-s           | Evaluation & Error Analysis, Performance Analysis, Documentation |
 | Yichen Cheng       | @ycheng4-design           |non-LLM benchmark evaluation and validated reports, NASA data preparation, ChromaDB retrieval, documentation|
