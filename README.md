@@ -334,5 +334,5 @@ To be decided, pending Challenge Advisor approval.
 
 ## 🙏 **Acknowledgements**
 
-Thank you to our Challenge Advisor, our AI Studio Coach Sai Duddu, and the Break Through Tech AI
+Thank you to our Challenge Advisor Mark Thiessen, our AI Studio Coach Sai Duddu, and the Break Through Tech AI
 Studio team for their guidance and support.
