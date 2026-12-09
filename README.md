@@ -72,7 +72,7 @@ criteria and milestones.
 | September | Data access, clause extraction, triage, non-LLM baseline | ✅ Done |
 | October | Chroma vector store, RAG pipeline, Pydantic schema enforcement, Output Contract v1 review | ✅ Done |
 | November | Tool-calling agent (#17, #18), retries and caching (#19), JSON/Markdown reports (#20) | ✅ Done |
-| December | Baseline vs. agent evaluation (#21), error analysis (#22), documentation (#23), stretch goals | 🔄 In progress: evaluation code added, results pending |
+| December | Baseline vs. agent evaluation (#21), error analysis (#22), documentation (#23), stretch goals | 🔄 In progress: evaluation (#21) and documentation (#23) done; error analysis (#22) and stretch goals remaining |
 
 ---
 
@@ -308,10 +308,12 @@ otherwise the second run replays the first and matches it by construction.
 
 - Mark the citation sheet for the committed #21 run, so team-checked support can be compared
   between the baseline and the agent.
-- Error analysis (#22) and final documentation and deliverables (#23).
+- Error analysis (#22).
 - Fix the grounding failures and define the issue codes in the prompt, then re-run and re-measure
   (see [docs/rag_baseline_results.md](docs/rag_baseline_results.md)).
-- Ask the advisor to score the 26 holdout cases, and generate `report.json` (#25).
+- Ask the advisor to score the 26 holdout cases.
+- Have the LLM pipeline write an Output Contract `report.json` too (#25 was closed using the
+  non-LLM benchmark report, which passes `validate_report.py`).
 - Stretch goals: a LangGraph multi-agent version, or applying the approach to another standard.
 
 ---
