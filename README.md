@@ -12,7 +12,10 @@ Built by Team Aerospace 1A for the Break Through Tech AI Studio, Fall 2026.
 
 | Name          | GitHub Handle  | Contribution |
 |---------------|----------------|--------------|
-| Sumehra Saif  | @sum09fairSaif | TODO |
+| Sumehra Saif  | @sum09fairSaif | - **September (data):** obtained and committed NASA NPR 7150.2D and the Starhawk SRS (with Binayak); extracted the Appendix C compliance matrix and merged it into the 100-clause dataset; tagged clauses with functional categories and action verbs (with Prakriti, Leilt, Gabriel; #1, #3); wrote the team's first SRS analysis (`data/initial_srs_observations.md`).
+- **October (RAG baseline):** wrote the Pydantic schemas that validate retrieval results and force cited verdicts; built the first end-to-end RAG audit over all 54 requirements, switching from Gemini to OpenAI to get a complete run.
+- **November (Output Contract review and agent):** rebuilt the review on the advisor's Output Contract v1 with a grounding check and retries (#13); saved full runs, measured run-to-run stability and evaluated against the calibration answers (#14–#16); added the Handbook guidance index (#27) and repeatable retrieval with a tested package module (#24); designed and built the agent's tools (#17), the tool-calling agent (#18), retries with an LLM answer cache (#19) and the audit reports (#20).
+- **December (evaluation and docs):** evaluated the RAG baseline, the agent and the non-LLM baseline on precision, recall, accuracy and citation groundedness (#21); integrated Yichen's non-LLM benchmark run (PR #26) with credits; updated the README. |
 | Binayak Subedi | @Binayak012   | TODO |
 | Essey Tesfamichael Araya | @essey1 | TF-IDF, Initial Output Schema, Error Analysis, Documentation |
 | Gabriel Lopez      | @Gabriel-Lopezz           | TODO |
