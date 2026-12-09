@@ -18,7 +18,7 @@ Built by Team Aerospace 1A for the Break Through Tech AI Studio, Fall 2026.
 | Gabriel Lopez      | @Gabriel-Lopezz           | TODO |
 | Prakriti Gautam     | @0205prakriti           | TODO |
 | Hemadharshini Sendhilvel | @hemadharshinii-s           | TODO |
-| Yichen Cheng       | @ycheng4-design           | TODO |
+| Yichen Cheng       | @ycheng4-design           |non-LLM benchmark evaluation and validated reports, NASA data preparation, ChromaDB retrieval, documentation|
 | Leilt Bereda        | @Leilt-Bereda          | TODO |
 
 ---
