@@ -15,11 +15,11 @@ Built by Team Aerospace 1A for the Break Through Tech AI Studio, Fall 2026.
 | Sumehra Saif | @sum09fairSaif | Data Access, Data Triage, Pydantic Output Schema, RAG Baseline & Output Contract Review, Tool-Calling Agent, Retries & LLM Caching, Audit Reports, Baseline vs. Agent Evaluation, Documentation |
 | Binayak Subedi | @Binayak012   | RAG Retrieval Pipeline, Non-Agentic RAG Baseline Integration, Appendix C Parsing Fix  |
 | Essey Tesfamichael Araya | @essey1 | TF-IDF, Initial Output Schema, Error Analysis, Documentation |
-| Gabriel Lopez      | @Gabriel-Lopezz           | Data cleanup and validation, ChromaDB storage, implementing embedding model, Documentation |
+| Gabriel Lopez      | @Gabriel-Lopezz           | Data Cleanup and Validation, ChromaDB Storage, Implementing Embedding Model (using Qwen), Documentation |
 | Prakriti Gautam     | @0205prakriti           | Data Triage, ChromaDB Retrieval (`retrieve(query, k)`), GitHub Issues & Project Board, Documentation |
 | Hemadharshini Sendhilvel | @hemadharshinii-s           | Evaluation & Error Analysis, Performance Analysis, Documentation |
-| Yichen Cheng       | @ycheng4-design           |non-LLM benchmark evaluation and validated reports, NASA data preparation, ChromaDB retrieval, documentation|
-| Leilt Bereda        | @Leilt-Bereda          | TODO |
+| Yichen Cheng       | @ycheng4-design           |Non-LLM Benchmark Evaluation and Validated Reports, NASA Data Preparation, ChromaDB Retrieval, Documentation|
+| Leilt Bereda        | @Leilt-Bereda          | Documentation |
 
 ---
 
