@@ -12,7 +12,7 @@ Built by Team Aerospace 1A for the Break Through Tech AI Studio, Fall 2026.
 
 | Name          | GitHub Handle  | Contribution |
 |---------------|----------------|--------------|
-| Sumehra Saif  | @sum09fairSaif |   TODO       |
+| Sumehra Saif | @sum09fairSaif | Data Access, Data Triage, Pydantic Output Schema, RAG Baseline & Output Contract Review, Tool-Calling Agent, Retries & LLM Caching, Audit Reports, Baseline vs. Agent Evaluation, Documentation |
 | Binayak Subedi | @Binayak012   | TODO |
 | Essey Tesfamichael Araya | @essey1 | TF-IDF, Initial Output Schema, Error Analysis, Documentation |
 | Gabriel Lopez      | @Gabriel-Lopezz           | Data cleanup and validation, ChromaDB storage, implementing embedding model, Documentation |
