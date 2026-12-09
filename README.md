@@ -14,7 +14,7 @@ Built by Team Aerospace 1A for the Break Through Tech AI Studio, Fall 2026.
 |---------------|----------------|--------------|
 | Sumehra Saif  | @sum09fairSaif | TODO |
 | Binayak Subedi | @Binayak012   | TODO |
-| Essey Tesfamichael Araya | @essey1 | TODO |
+| Essey Tesfamichael Araya | @essey1 | TF-IDF, Initial Output Schema, Error Analysis, Documentation |
 | Gabriel Lopez      | @Gabriel-Lopezz           | TODO |
 | Prakriti Gautam     | @0205prakriti           | TODO |
 | Hemadharshini Sendhilvel | @hemadharshinii-s           | TODO |
