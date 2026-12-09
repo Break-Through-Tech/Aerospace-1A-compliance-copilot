@@ -4,7 +4,9 @@ An AI-assisted first-pass auditor that checks a Software Requirements Specificat
 NASA's software engineering standard, **NPR 7150.2D**, and produces structured, cited findings that
 an engineer can verify.
 
-Built by Team Aerospace 1A for the Break Through Tech AI Studio, Fall 2026.
+Built by Team Aerospace 1A for the **Break Through Tech AI Studio** (Fall 2026), with Challenge
+Advisors **Mark Thiessen** and **Dr. Uohna Thiessen** and AI Studio Coach **Sai Duddu**. The
+challenge has no host company; it uses NASA's publicly available software standards.
 
 ---
 
@@ -25,26 +27,19 @@ Built by Team Aerospace 1A for the Break Through Tech AI Studio, Fall 2026.
 
 ## 🎯 **Project Highlights**
 
-- Extracted and cleaned **100 SWE requirement clauses** (Sections 3.1–5.5) from the NPR 7150.2D PDF,
-  joined them with Appendix C applicability data, and identified **16 clauses an SRS can address**.
-- Built a **non-LLM baseline** (keyword rules + TF-IDF retrieval + explicit evidence checks) as
-  reusable, tested Python code in [`src/compliance_copilot/`](src/compliance_copilot/).
-- Built a **ChromaDB vector store** of 144 documents (100 clause bodies + 44 notes) embedded with
-  Qwen3-Embedding-0.6B, with tests that check storage, cosine similarity and repeatable retrieval.
-- Built a **RAG pipeline** that retrieves NASA clauses for each requirement and asks an LLM
-  (OpenAI `gpt-4.1-mini`) for a review, validated with **Pydantic schemas** and a grounding check
-  on every citation and SRS quote.
-- Implemented the advisor's **Output Contract v1** as Pydantic models and checked them against the
-  Data Card's sample report.
-- Built a **tool-calling agent** with three tools (`retrieve_clause`, `check_requirement`,
-  `log_gap`); its verdicts are built by code from validated reviews, so every verdict cites the
-  clauses it was checked against.
-- Added **retries and an LLM answer cache**: a 5-requirement agent demo went from 25 API calls in
-  84 s to 0 calls in 2 s when replayed, with identical verdicts.
-- Generated **JSON and Markdown audit reports** for all 54 requirements, where every verdict links
-  to the full text of the clauses it is based on.
-- Added an **evaluation** of the RAG baseline, the agent and the non-LLM baseline on the advisor's
-  calibration cases (precision, recall, accuracy, citation groundedness).
+- **Turned a 100-clause NASA standard into searchable, citable data:** extracted NPR 7150.2D from
+  its PDF, narrowed it to the 16 clauses a requirements document can show evidence for, and indexed
+  144 clause and note documents in a ChromaDB vector store.
+- **Built three auditing systems:** a non-LLM keyword baseline, a RAG pipeline (retrieval +
+  `gpt-4.1-mini` review) and a tool-calling agent. Every answer is checked against the advisor's
+  Output Contract with Pydantic and must cite real passages and quote the SRS word for word.
+- **Audited all 54 Starhawk requirements:** 17 flagged NEEDS_REVIEW, 39 gaps logged, and JSON and
+  Markdown reports where every verdict links to the full text of its clauses (1,724 links, none broken).
+- **Evaluated all three systems** on the advisor's answered cases: each scored precision 100%,
+  recall 83% and accuracy 86%. The agent used about 5× the LLM requests for the same result, and
+  the keyword rules and the LLMs miss different requirements.
+- **Made runs repeatable and cheap:** retries plus an answer cache took a 5-requirement agent demo
+  from 25 API calls in 84 s to 0 calls in 2 s, with identical verdicts.
 
 ---
 
@@ -54,6 +49,28 @@ In safety-critical software (space missions, medical devices, financial systems)
 must be reviewed clause by clause against a compliance standard before code is written. That review
 depends on a small group of senior experts and takes weeks. Compliance Copilot aims to produce a
 fast, structured first-pass report that any engineer can inspect.
+
+**Goals**
+
+1. **Automate compliance screening:** find likely gaps between software requirements and the
+   standard that applies to them.
+2. **Ground findings in evidence:** every finding cites the standard clause and the SRS text it is
+   based on.
+3. **Keep a human in charge:** produce structured output that an engineer can check and decide on,
+   not a pass/fail verdict to accept blindly.
+
+**Business relevance**
+
+- **Less manual review effort:** engineers start from a ranked list of requirements to look at,
+  instead of reading every requirement against every clause (54 × 100 = 5,400 pairs here).
+- **Traceability:** each finding links a requirement to the exact clauses behind it, which is what
+  an audit trail needs.
+- **Consistent, accountable decisions:** findings come with evidence that can be checked, instead of
+  an opaque AI judgement.
+
+**Scope:** the tool judges whether each requirement is clearly written, verifiable and traceable
+against NPR 7150.2D's requirement-quality clauses. It does not judge whether the flight software
+itself complies.
 
 The project has two stages:
 
@@ -72,11 +89,16 @@ criteria and milestones.
 | September | Data access, clause extraction, triage, non-LLM baseline | ✅ Done |
 | October | Chroma vector store, RAG pipeline, Pydantic schema enforcement, Output Contract v1 review | ✅ Done |
 | November | Tool-calling agent (#17, #18), retries and caching (#19), JSON/Markdown reports (#20) | ✅ Done |
-| December | Baseline vs. agent evaluation (#21), error analysis (#22), documentation (#23), stretch goals | 🔄 In progress: evaluation (#21) and documentation (#23) done; error analysis (#22) and stretch goals remaining |
+| December | Baseline vs. agent evaluation (#21), error analysis (#22), documentation (#23), stretch goals | ✅ Evaluation (#21) and documentation (#23) done; a full error analysis (#22) and the stretch goals were not reached (see Next Steps) |
 
 ---
 
-## 📊 **Data**
+## 📊 **Data Exploration**
+
+### Datasets
+
+All inputs are text documents, not tables of numbers. There is no training data: the systems
+retrieve and review, they don't learn from labelled examples.
 
 | Source | Location | Use |
 |--------|----------|-----|
@@ -86,20 +108,75 @@ criteria and milestones.
 | SRS-addressable clauses | [data/processed/](data/processed/) | 16 clauses exported from the notebook (incl. SWE-054/055 for the Data Card's core scope), with a hash manifest |
 | Advisor Data Card | [Data Card/](Data%20Card/) | 37 benchmark cases (11 calibration with labels, 26 holdout), Output Contract v1 schema, sample report and validator |
 
-**Preparation steps** (in [Aerospace_1A.ipynb](notebooks/Aerospace_1A.ipynb)):
+**Structure:** each NPR clause has a SWE ID, clause number, section, text, notes and Appendix C
+applicability. The SRS has 54 numbered requirements (`SFMC-REQ-001` to `054`) in 12 sections, plus
+2 unnumbered "shall" statements that we flag. Each benchmark case has an ID, a scope, the IDs it
+targets and, for calibration cases, the expected outcome and issue code.
+
+### Preprocessing and assumptions
+
+In [Aerospace_1A.ipynb](notebooks/Aerospace_1A.ipynb):
 
 - Extract clauses with `pdfplumber` and regex, then join Appendix C attributes (applicability by
   software class).
+- Clean the text: remove page-break leftovers (headers, footers, page numbers) and split clauses
+  that swallowed the next one (2+ SWE tags), then check the counts against Appendix C.
 - Tag each clause with a functional category and the action verbs it requires.
-- Run QA checks: find clauses that swallowed the next clause (2+ SWE tags), compare body and
-  Appendix C counts, and split merged clauses back into separate rows.
 - Mark which clauses an SRS can provide evidence for (`direct` / `partial`).
+- Record a SHA-256 fingerprint of every input file, so a run can show exactly which data it used.
+
+**Assumptions:** the SRS is synthetic, so findings are about its wording, not a real mission; the
+Handbook is a saved snapshot (2026-11-21), so later website edits don't change results; and the
+advisor's labelled cases are treated as the answer key.
+
+### Insights
+
+**1. Most of the standard can't be checked from a requirements document.** Only 16 of the 100
+clauses can be backed by evidence in an SRS (3 directly, 13 partly); the rest are about process,
+such as planning, testing and configuration management. The advisor's Data Card narrows this
+further to 6 core §4.1 clauses. Searching all 100 would mostly return irrelevant clauses, so the
+LLM review searches the 6 core clauses and the SRS-writing guidance.
+
+![Bar chart: 100 NPR 7150.2D clauses, 16 an SRS can give evidence for, and 6 core clauses](docs/images/eda_clause_scope.png)
+
+**2. Vague wording is common and spread across the whole SRS.** 17 of the 54 requirements (31%)
+contain a phrase from our vague-wording list, such as "quickly", "reasonably close" or "whenever
+possible". Every section except §9 Constraints has at least one, and §4 Emergency Operation has the
+most (3 of 5), where vague wording matters most. This is why a simple keyword baseline is a strong
+first pass, and why the problems worth an LLM are the ones without a telltale phrase.
+
+![Stacked bar chart of the 54 requirements by SRS section, showing how many contain a vague phrase](docs/images/eda_srs_sections.png)
+
+**3. Very few answers are available to score against.** The advisor's benchmark has 37 cases, but
+only 11 come with answers, and just 7 of those are single-requirement cases that all three systems
+can be scored on. With 7 cases, one case moves a score by about 15 percentage points, so the
+results below are a first indication, not proof.
+
+![Stacked bar chart of the 37 benchmark cases by scope, split into calibration and holdout](docs/images/eda_benchmark.png)
 
 Team observations on the SRS are in [data/initial_srs_observations.md](data/initial_srs_observations.md).
+The charts are drawn from files in this repository: the clause export, the Starhawk SRS, the issue
+#2 screening results and the Data Card.
 
 ---
 
 ## 🧠 **Model Development**
+
+No model was trained or fine-tuned. The systems combine retrieval, a pre-trained embedding model
+and a pre-trained LLM, with rules and checks written in code.
+
+### Why these methods and tools
+
+| Choice | Why |
+|--------|-----|
+| A **non-LLM baseline first** (keyword rules + TF-IDF) | Free, instant and gives the same answer every run, so it sets the bar the LLM systems must beat |
+| **RAG** instead of asking the LLM directly | The LLM only sees the actual NASA passages, so it can cite them instead of recalling the standard from memory |
+| **Qwen3-Embedding-0.6B** | Small enough for a free Colab GPU (or a CPU), open weights, strong on retrieval benchmarks |
+| **ChromaDB** (in memory, cosine distance) | Needs no server or account, and is rebuilt from the data on every run, so it can't go stale |
+| **OpenAI `gpt-4.1-mini`**, temperature 0, fixed seed | Low cost per call, reliable structured output, and settings chosen to make runs as repeatable as possible |
+| **Pydantic** schemas for the Output Contract | Rejects malformed or invented fields automatically, so every saved answer matches the advisor's format |
+| A **tool-calling agent** whose verdicts are built by code | Tests whether letting an LLM plan its own steps helps, without letting it write the verdict or invent gaps |
+| An **answer cache** | API results vary between runs and cost money; replaying saved answers makes demos and reports repeatable for free |
 
 ### 1. Non-LLM baseline (September)
 
@@ -192,6 +269,39 @@ Details, rules and limits: [docs/baseline.md](docs/baseline.md). Short notebook:
 
 ---
 
+## 💻 **Code Highlights**
+
+**Main notebook: [notebooks/Aerospace_1A.ipynb](notebooks/Aerospace_1A.ipynb)**
+
+| Function / class | What it does |
+|------------------|--------------|
+| `retrieve()`, `retrieve_handbook()`, `retrieve_unique_clauses()` | Search the Chroma vector store for the NPR clauses and Handbook passages closest to a requirement |
+| `RequirementReview` (and the other Pydantic models) | The advisor's Output Contract as code; an answer that doesn't fit is rejected |
+| `review_requirement_safely()` | The RAG baseline: retrieve passages, ask the LLM, validate the answer, check its grounding, retry up to 3 times, otherwise mark it "Not assessed" |
+| `find_grounding_problems()` | Checks that every citation comes from the passages sent and every SRS quote appears word for word |
+| `ReliableCachedClient` | Wraps every LLM call with retries (rate limits, timeouts) and the answer cache; `api_usage_summary()` reports calls, cache hits and tokens |
+| `retrieve_clause()`, `check_requirement()`, `log_gap()`, `call_tool()` | The agent's three tools and the dispatcher that validates every tool call's input and output |
+| `run_agent()` | The agent loop: the LLM planner picks tools for up to 8 turns; code builds the final verdict |
+| `build_audit_report()`, `write_audit_report()` | Turn verdicts into the JSON and Markdown audit reports and check that no clause link is broken |
+| `score_system()`, `score_support()` | Score each system's labels against the advisor's answers (precision, recall, accuracy, groundedness) and the team's citation marks |
+| `prepare_issue2_repository()`, `run_issue2_benchmark()` | Yichen's non-LLM benchmark run, which writes a full Output Contract `report.json` that passes the advisor's validator |
+
+**Python package: [src/compliance_copilot/](src/compliance_copilot/)** (tested in [tests/](tests/))
+
+| File | What it does |
+|------|--------------|
+| `data.py` | Loads and validates the inputs (SRS parsing, clause table checks, file hashes) |
+| `baseline.py` | The keyword rules (`keyword_findings()`) and the evidence checks (`EvidenceBaseline`) |
+| `retrieval.py` | `ClauseRetriever`: TF-IDF retrieval of candidate clauses |
+| `pipeline.py` | `run_baseline()`: runs the whole non-LLM baseline and saves its outputs |
+| `evaluation.py` | Validates a labelled benchmark and scores predictions and retrieval against it |
+| `vector_store.py` | `VectorStore`: the same Chroma search as the notebook, as a reusable class |
+
+**Scripts:** [scripts/run_baseline.py](scripts/run_baseline.py) runs the non-LLM baseline from the
+command line; [scripts/import_clauses.py](scripts/import_clauses.py) imports the clause export.
+
+---
+
 ## 📈 **Results & Key Findings**
 
 **Baseline pipeline** (Starhawk SRS, `top_k=3`):
@@ -209,13 +319,13 @@ independent cosine calculation, and repeated queries return identical results.
 **Output Contract review (non-agentic RAG baseline, 2026-11-28):** on the advisor's 7 calibration
 requirement cases, precision 100% (5 of 5) and recall 83% (5 of 6); 87–91% of answers had all
 citations grounded; across two runs the verdict was the same for all 52 requirements assessed in
-both. Only 7
-cases have answers, so these are a first indication. Details, failure cases and recommendations:
+both. Only 7 cases have answers, so these are a first indication. Details, failure cases and recommendations:
 [docs/rag_baseline_results.md](docs/rag_baseline_results.md).
 
 **Non-LLM baseline on the same 7 cases:** the keyword rules also score precision 100% (5 of 5),
 recall 83% (5 of 6) and accuracy 86% (6 of 7), but they miss a different requirement: REQ-035,
-whose problem uses no listed phrase. The RAG baseline instead misses REQ-043 ("whenever possible").
+whose problem uses no listed phrase. The RAG baseline and the agent instead miss REQ-043 ("whenever
+possible"), which they marked ACCEPTABLE.
 The phrase list was written for this SRS, so the rules would likely miss more on a new document.
 
 **Caching (#19):** running the agent on 5 demo requirements took 25 API calls and 84.2 s; replaying
@@ -243,6 +353,47 @@ run: 23 YES, 10 PARTLY and 0 NO. All 10 phrase-screen citations were YES; of the
 citations, 13 were YES and 10 PARTLY. That run's key wasn't kept, so the baseline and agent can't
 be separated, and the committed run's LLM findings differ (it ran with the cache off), so its
 table shows "not marked yet". On 10 rows marked by both team members, they agreed on 6.
+
+---
+
+## 💬 **Discussion and Reflection**
+
+**What worked**
+
+- **Grounding checks in code.** Because every answer had to cite passages it was actually sent and
+  quote the SRS word for word, invented citations were caught and retried instead of reaching the
+  report. In the team's check, none of the 33 citations was judged unsupported.
+- **A simple baseline.** The keyword rules matched the LLM systems' precision, recall and accuracy
+  on the answered cases, for free and with the same answer every run. Vague wording is the most
+  common problem in this SRS (see Data Exploration), and that is exactly what keywords catch.
+- **The cache.** It turned slow, costly runs that changed every time into instant, identical
+  replays, which made the demo and the reports dependable.
+
+**What didn't work, and why**
+
+- **The agent added cost, not accuracy.** It scored the same as the RAG baseline with about 5× the
+  LLM requests and 2.6× the prompt tokens. That is expected from its design: its
+  `check_requirement` tool runs the same baseline review, so the agent can only change which steps
+  run, not the judgement itself.
+- **Each approach has a blind spot.** The keyword rules miss REQ-035, whose problem (how "always"
+  interacts with safety inhibits) uses no listed phrase. The LLM systems miss REQ-043, reading
+  "whenever possible" as acceptable. Flagging a requirement when *either* system flags it would
+  catch all 6, but that combination wasn't tested separately.
+- **The LLM isn't fully repeatable.** Even at temperature 0 with a fixed seed, repeated runs gave
+  different gap and citation counts, so a fair comparison needs fresh runs with the cache off.
+- **Too few labelled cases.** With 7 scorable cases, one case moves a score by about 15 points, so
+  the three systems can't be told apart with confidence.
+
+**Challenges and lessons**
+
+- The advisor's Data Card (benchmark and Output Contract) arrived midway through the project, so we
+  built the evaluation in parallel and aligned it when it landed.
+- API rate limits and Colab session limits made repeated runs slow; this is what led to the retries
+  and the cache.
+- Results files must be saved together with the run that made them. The team's citation marks
+  couldn't be split by system because that run's key file wasn't kept.
+- More complex isn't automatically better, and one metric isn't enough: precision, recall,
+  accuracy and groundedness each showed something the others missed.
 
 ---
 
@@ -322,7 +473,10 @@ otherwise the second run replays the first and matches it by construction.
 
 ## 📝 **License**
 
-To be decided, pending Challenge Advisor approval.
+No open-source license has been granted, so all rights are reserved by the authors by default.
+Using or redistributing this code requires permission from the team and the Challenge Advisors.
+NPR 7150.2D and NASA-HDBK-2203 are public NASA documents, and the Starhawk SRS and Data Card were
+provided by the Challenge Advisors for this project.
 
 ---
 
