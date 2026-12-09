@@ -187,6 +187,8 @@ Details, rules and limits: [docs/baseline.md](docs/baseline.md). Short notebook:
   by the team, who mark a blind sheet saying whether each cited clause supports its finding.
 - Both LLM systems run fresh with the cache off, so the agent can't replay the baseline's answers.
 - Results are saved as `notebooks/results/issue21_v1_*` (records, citation sheet, table and chart).
+  The team's marked citation sheet, from an earlier run, is
+  `notebooks/results/issue21_earlier_run_citations_team_marked.csv`.
 
 ---
 
@@ -226,8 +228,19 @@ runs gave different gap and citation counts despite temperature 0 and a fixed se
 clause links resolve. See [audit_report_full.md](notebooks/results/reports/audit_report_full.md)
 and the 5-requirement [demo report](notebooks/results/reports/audit_report_demo.md).
 
-**Baseline vs. agent (#21):** the evaluation code is in the notebook; the results table, chart and
-team-marked citation support will be added after the Colab run.
+**Baseline vs. agent vs. non-LLM baseline (#21, 2026-12-09):** on the 7 answered cases, all three
+systems score precision 100% (5 of 5), recall 83% (5 of 6) and accuracy 86% (6 of 7). Automatic
+groundedness: baseline 100% (7 of 7 answers), agent 88% (7 of 8), phrase screen 100% (5 of 5, true
+by construction). The agent used 34 LLM requests and 116,861 prompt tokens, against the baseline's
+7 and 44,736, for the same accuracy. See the
+[table](notebooks/results/issue21_v1_comparison.csv) and
+[chart](notebooks/results/issue21_v1_comparison.png).
+
+**Team-checked citations:** two team members marked all 33 citations from an earlier evaluation
+run: 23 YES, 10 PARTLY and 0 NO. All 10 phrase-screen citations were YES; of the 23 LLM
+citations, 13 were YES and 10 PARTLY. That run's key wasn't kept, so the baseline and agent can't
+be separated, and the committed run's LLM findings differ (it ran with the cache off), so its
+table shows "not marked yet". On 10 rows marked by both team members, they agreed on 6.
 
 ---
 
@@ -293,8 +306,8 @@ otherwise the second run replays the first and matches it by construction.
 
 ## 🚀 **Next Steps**
 
-- Run the baseline vs. agent evaluation (#21) on Colab, have the team mark the citation sheet, and
-  add the results here.
+- Mark the citation sheet for the committed #21 run, so team-checked support can be compared
+  between the baseline and the agent.
 - Error analysis (#22) and final documentation and deliverables (#23).
 - Fix the grounding failures and define the issue codes in the prompt, then re-run and re-measure
   (see [docs/rag_baseline_results.md](docs/rag_baseline_results.md)).

@@ -1,0 +1,5 @@
+System,Precision,Recall,Accuracy,Grounded citations (automatic),Supported citations (team),Same issue code,No decision,LLM requests,Prompt tokens
+Baseline (RAG review),100% (5 of 5),83% (5 of 6),86% (6 of 7),100% (7 of 7 answers),not marked yet,4 of 5,0,7,44736
+Agent (tool calling),100% (5 of 5),83% (5 of 6),86% (6 of 7),88% (7 of 8 answers),not marked yet,4 of 5,0,34,116861
+Non-LLM baseline (phrase screen),100% (5 of 5),83% (5 of 6),86% (6 of 7),100% (5 of 5 findings),not marked yet,n/a (no issue codes),0,0,0
+Reference: saved rag_baseline_v1 run,100% (5 of 5),83% (5 of 6),86% (6 of 7),88% (7 of 8 answers),not part of the sheet,4 of 5,0,not measured,not measured

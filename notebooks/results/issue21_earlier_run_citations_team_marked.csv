@@ -1,0 +1,925 @@
+row_id,requirement_id,requirement_text,finding_type,finding,srs_evidence,citation,clause_text,supports,marked_by,notes,Essey supports,Essey notes
+C001,SFMC-REQ-021,The SFMC shall respond quickly to dangerous threats.,QUALITY_ISSUE,"PHRASE ""quickly"": Specify a measurable response-time limit.","SFMC-REQ-021: ""quickly""",NPR 7150.2D 4.1.2 (SWE-050),"The project manager shall establish, capture, record, approve, and maintain software requirements, including requirements for COTS, GOTS, MOTS, OSS, or reused software components, as part of the technical specification.
+
+Note: The software technical requirements definition process is used to transform the baselined stakeholder expectations into unique, quantitative, and measurable technical software requirements that can be used for defining a design solution for the software end products and related enabling products. This process also includes validation of the requirements to ensure that the requirements are well-formed (clear and unambiguous), complete (agrees with customer and stakeholder needs and expectations), consistent (conflict free), and individually verifiable and traceable to a higher level requirement. Recommended content for a software specification can be found in NASA-HDBK-2203.",YES,Essey,"“Quickly” gives no time limit, and the clause calls for measurable requirements.",,
+C002,SFMC-REQ-021,The SFMC shall respond quickly to dangerous threats.,QUALITY_ISSUE,"UNSPECIFIED_RESPONSE: The requirement states that the SFMC shall respond quickly but does not specify what the response entails (e.g., alerting the pilot, activating countermeasures, or other actions). The nature of the response is unclear.","3.4 Defensive Systems: ""SFMC-REQ-021 — Defensive Response
+The SFMC shall respond quickly to dangerous threats.""",NASA-HDBK-2203 topic 5.09 §3.2.1.4 (Guidance),"3.2.1.4       Safety Requirements
+While the SRS is not required to have a specific section that addresses the safety requirements, safety requirements are to be included in the SRS and designated (marked) as safety requirements.
+Software Safety Requirements define how the software must behave to prevent, detect, mitigate, or respond to hazardous conditions that could lead to injury, loss of life, environmental damage, or significant property loss. They are derived from the hazard analyses, system safety requirements, safety standards (e.g., ISO 26262, DO-178C, IEC 61508), program specification, risk assessments, vehicle or facility requirements, and interface requirements. See also Topic
+8.10 - Facility Software Safety Considerations
+.
+Software Safety Requirements define the conditions, constraints, and behaviors necessary to avoid or mitigate hazards and reduce risk to an acceptable level.
+SWE-134 - Safety-Critical Software Design Requirements
+identifies the specific safety items that must be accounted for. They are:
+SWE-134 - Safety-Critical Software Design Requirements
+3.7.3 If a project has safety-critical software or mission-critical software, the project manager shall implement the following items in the software:
+a. The software is initialized, at first start and restarts, to a known safe state.
+b. The software safely transitions between all predefined known states.
+c. Termination performed by software functions is performed to a known safe state.
+d. Operator overrides of software functions require at least two independent actions by an operator.
+e. Software rejects commands received out of sequence when execution of those commands out of sequence can cause a hazard.
+f. The software detects inadvertent memory modification and recovers to a known safe state.
+g. The software performs integrity checks on inputs and outputs to/from the software system.
+h. The software performs prerequisite checks prior to the execution of safety-critical software commands.
+
+i. No single software event or action is allowed to initiate an identified hazard.
+j. The software responds to an off-nominal condition within the time needed to prevent a hazardous event.
+k. The software provides error handling.
+l. The software can place the system into a safe state.
+The Safety Requirements should also include:
+Valid and invalid modes or states of operation (See section 3.2.1.2 above)
+All software related safety constraints between the hardware, operator, and software.
+When the software, hardware or operator performs a safety critical function, document the hardware, software, and operator roles in that function, the precedence, and the failure modes as well as any known constraints, controls, mitigations, conditions, timing constraints, limits, and wear-out factors that impact how software needs to respond.
+Software Safety Requirements should be designated (marked) as safety requirements and carry a unique identification or tag for traceability purposes (see
+SWE-052 - Bidirectional Traceability
+). A way to mark and trace these requirements throughout the development and operational phases is needed to enable assessment of impacts and changes to the requirements. The unique identification or tag can be a special section in the requirements document, or a flag beside the requirement, or within a database. The method of identification is not important as long as it can be used for traceability and assessment.
+Identify Software Safety Requirements to:
+Protect human life and critical assets by ensuring safe system behavior.
+Prevent or mitigate hazards caused by software faults or failures.
+Ensure compliance with safety regulations and industry standards.
+Guide design decisions that prioritize safety-critical functionality.
+Support certification and audit processes for safety-critical systems.
+Software Safety Requirements are used to:
+Define safety-critical functions and their constraints.
+Specify fail-safe behaviors, redundancy, and error handling.
+
+Ensure traceability from hazards to software mitigations.
+Types and Examples of Software Safety Requirements
+Type
+Description
+Requirement Example
+Hazard Mitigation
+Prevent or reduce the impact of identified hazards.
+The system shall shut down the motor if temperature exceeds 100°C.
+Fail-Safe Behavior
+Define safe states in case of failure.
+The system shall enter a safe mode if communication with the central controller is lost.
+Redundancy and Monitoring
+Ensure backup or monitoring mechanisms.
+The system shall perform health checks on redundant sensors every 5 seconds.
+Error Detection and Handling
+Detect and respond to abnormal conditions.
+The system shall log and alert on checksum errors in sensor data.
+Timing and Watchdog Requirements
+Ensure timely execution of safety functions.
+The system shall reset if the main loop fails to execute within 100 ms.
+Access Control and Security
+Prevent unauthorized actions that could cause harm.
+Only authorized users shall be able to disable safety interlocks.",YES,Essey,,,
+C003,SFMC-REQ-006,The autopilot shall deliver the spacecraft reasonably close to the selected destination.,QUALITY_ISSUE,"VAGUE_CRITERION: The requirement uses the phrase ""reasonably close"" without defining what distance or tolerance is acceptable. This vagueness makes the requirement unmeasurable and unverifiable as stated.","3.1 Navigation: ""SFMC-REQ-006 — Autopilot Arrival
+The autopilot shall deliver the spacecraft reasonably close to the selected destination."" | 11. Open Items: ""2. Definition of an acceptable distance from a selected destination.""",NPR 7150.2D 4.1.2 (SWE-050),"The project manager shall establish, capture, record, approve, and maintain software requirements, including requirements for COTS, GOTS, MOTS, OSS, or reused software components, as part of the technical specification.
+
+Note: The software technical requirements definition process is used to transform the baselined stakeholder expectations into unique, quantitative, and measurable technical software requirements that can be used for defining a design solution for the software end products and related enabling products. This process also includes validation of the requirements to ensure that the requirements are well-formed (clear and unambiguous), complete (agrees with customer and stakeholder needs and expectations), consistent (conflict free), and individually verifiable and traceable to a higher level requirement. Recommended content for a software specification can be found in NASA-HDBK-2203.",YES,Essey,,,
+C004,SFMC-REQ-010,"If the SFMC detects a failure of a main engine, it shall notify the pilot and take appropriate corrective action.",QUALITY_ISSUE,"MISSING_ACCEPTANCE_CRITERIA: The requirement lacks acceptance criteria such as timing for notification and corrective action, and criteria for successful corrective action.","3.2 Propulsion: ""SFMC-REQ-010 — Engine Failure
+If the SFMC detects a failure of a main engine, it shall notify the pilot and take appropriate corrective action.""",NASA-HDBK-2203 topic 5.09 §3.2.1.9 (Guidance),"3.2.1.9        Fault Management Requirements
+Fault Management Requirements define how a system must detect, isolate, report, and recover from faults (errors, failures, or abnormal conditions) in both hardware and software components. These requirements ensure that the system can continue operating safely and effectively, even when faults occur. This is critical for ensuring system resilience, reliability, and safety, especially in mission-critical or high-availability environments.
+Identify Fault Management requirements to:
+To minimize system downtime and maintain operational continuity.
+To prevent fault propagation that could lead to system-wide failures.
+To protect users, data, and equipment from harm or damage.
+To support diagnostics, maintenance, and recovery.
+To comply with safety and reliability standards (e.g., ISO 26262, DO-178C, IEC 61508).
+Be sure to define and implement requirements for the following Best Practices:
+Perform Failure Mode and Effects Analysis (FMEA) to identify potential faults and their impacts.
+Identify redundancy requirements (e.g., dual sensors, backup modules) for critical components.
+Require use of watchdog timers to detect software hangs or crashes.
+Design for graceful degradation—allow partial functionality when full operation is not possible.
+Include self-diagnostics and health monitoring features.
+Ensure fault logging and alerting mechanisms are in place and accessible.
+Fault Management requirements are used in:
+Embedded systems (e.g., avionics, automotive ECUs)
+Enterprise software (e.g., cloud services, databases)
+Industrial control systems (e.g., SCADA, robotics)
+Medical devices (e.g., infusion pumps, monitors)
+Characteristics of Fault Management Requirements
+Characteristic
+Description
+Proactive and Reactive
+Includes both fault prevention and fault response mechanisms.
+Cross-cutting
+Applies to hardware, software, and system-level behavior.
+Time-sensitive
+Often includes strict timing for detection and recovery.
+Safety-critical
+
+Essential in systems where faults can lead to harm or failure.
+Testable
+Must be verifiable through simulation, testing, or monitoring.
+Traceable
+Should be linked to risk assessments and system-level requirements.
+Examples of Fault Management Requirements
+Hardware Fault Management
+The system shall detect power supply failures and switch to backup power within 100 ms
+.
+The system shall isolate a faulty sensor and continue operation using redundant inputs
+.
+The system shall log all hardware faults with timestamps and severity levels
+.
+Software Fault Management
+The application shall restart the data processing module if it fails to respond within 5 seconds
+.
+The system shall validate all input data and reject malformed packets to prevent buffer overflows
+.
+The software shall enter a safe state if a critical exception is thrown during runtime
+.",PARTLY,Essey,The clause supports testable recovery and discusses recovery timing. It gives no specific rule for when the pilot must be notified.,,
+C005,SFMC-REQ-010,"If the SFMC detects a failure of a main engine, it shall notify the pilot and take appropriate corrective action.",QUALITY_ISSUE,"PHRASE ""appropriate corrective action"": Define the required corrective action.","SFMC-REQ-010: ""appropriate corrective action""",NASA-HDBK-2203 topic 5.09 §1.b (Minimum Recommended Content),"b.
+Computer Software Configuration Item (CSCI) requirements
+– The CSCI requirements section is the core of the SRS, encompassing both functional and non-functional requirements for the software product. Each requirement should be specific, testable, and traceable. Provide requirements for each of the following requirement types:
+Functional Requirements
+– Define the software's behavior and operations in detail, including any specific conditions or constraints. This includes, but is not limited to:
+General Functional Requirements
+.
+Required States and Modes
+.
+Internal and External Data Requirements
+.
+Safety Requirements
+.
+Control System Requirements
+.
+Algorithm Requirements
+.
+Input/Output (I/O) Requirements
+, including data validation and error handling.
+Security and Privacy Requirements
+.
+Fault Management Requirements
+(hardware and software).
+Operating System Requirements
+.
+Board Support Package Requirements
+.
+Partitioning Requirements
+.
+Fault Tolerance and Common Mode Requirements
+.
+Non-Functional Requirements
+– Describe the software characteristics that impact how the software operates and behaves. Include:
+Performance and Timing Requirements
+– Include latency, throughput, response time, and other performance constraints.
+Software Quality Attributes
+– Specify quality characteristics for the -ilities (i.e., reliability, maintainability, availability, scalability, etc.).
+Design and Implementation Constraints
+– Highlight any constraints and limitations imposed by the system, hardware, standards, compliance, regulations, or tools.
+Computer Hardware Resource Utilization
+– Define memory, processor, storage, and other resource requirements.
+Interface Requirements
+– Detail the necessary interactions the software will have with systems, users, and devices for the following types of interfaces:
+External Software Interfaces
+– Describe how the software system interacts with external entities.
+Internal Software Interfaces
+– Identify interfaces between software components.
+
+User Interfaces
+– Specify how end-users will interact with the software, including accessibility considerations.
+System Interfaces
+– Detail interdependencies with system features or configurations.
+Hardware Interfaces
+– Describe how the software system interacts with the hardware components.
+Communication Interfaces
+– Specify protocols, data formats, and network requirements.
+Services Interfaces
+– Include requirements for connections to web services, APIs, or cloud platforms.
+User Requirements
+– Define user-specific needs, focusing on usability, personalization, and human-machine interaction.",YES,Essey,,,
+C006,SFMC-REQ-006,The autopilot shall deliver the spacecraft reasonably close to the selected destination.,QUALITY_ISSUE,"MISSING_QUALIFICATION_PROVISIONS: The requirement does not specify how compliance will be verified or validated, such as test methods or acceptance criteria.","3.1 Navigation: ""SFMC-REQ-006 — Autopilot Arrival
+The autopilot shall deliver the spacecraft reasonably close to the selected destination.""",NASA-HDBK-2203 topic 5.09 §1.c (Minimum Recommended Content),"c.
+Qualification Provisions
+– Specify how the software requirements will be verified and validated during the development lifecycle. Include the qualification methods: Demonstration, Testing, Analysis, Inspection.",YES,Essey,,,
+C007,SFMC-REQ-035,The pilot shall always be able to override automatic spacecraft controls.,QUALITY_ISSUE,"MISSING_ACCEPTANCE_CRITERIA: The requirement states that the pilot shall always be able to override automatic spacecraft controls but does not specify how this override is to be implemented, under what conditions, or how it will be verified. There are no acceptance criteria or qualification provisions provided to ensure this capability is testable and measurable.","3.6 Emergency Operation: ""SFMC-REQ-035 — Pilot Override
+The pilot shall always be able to override automatic spacecraft controls.""",NASA-HDBK-2203 topic 5.09 §1.c (Minimum Recommended Content),"c.
+Qualification Provisions
+– Specify how the software requirements will be verified and validated during the development lifecycle. Include the qualification methods: Demonstration, Testing, Analysis, Inspection.",PARTLY,Essey,"The clause supports verification methods, but not the claims about implementation or operation conditions",,
+C008,SFMC-REQ-010,"If the SFMC detects a failure of a main engine, it shall notify the pilot and take appropriate corrective action.",QUALITY_ISSUE,"UNSPECIFIED_RESPONSE: The requirement states that the SFMC shall take ""appropriate corrective action"" upon detecting a main engine failure but does not specify what constitutes appropriate corrective action. This lack of specificity makes the requirement ambiguous and untestable, as it is unclear what actions the software must perform.","3.2 Propulsion: ""SFMC-REQ-010 — Engine Failure
+If the SFMC detects a failure of a main engine, it shall notify the pilot and take appropriate corrective action.""",NASA-HDBK-2203 topic 5.09 §3.2.1.9 (Guidance),"3.2.1.9        Fault Management Requirements
+Fault Management Requirements define how a system must detect, isolate, report, and recover from faults (errors, failures, or abnormal conditions) in both hardware and software components. These requirements ensure that the system can continue operating safely and effectively, even when faults occur. This is critical for ensuring system resilience, reliability, and safety, especially in mission-critical or high-availability environments.
+Identify Fault Management requirements to:
+To minimize system downtime and maintain operational continuity.
+To prevent fault propagation that could lead to system-wide failures.
+To protect users, data, and equipment from harm or damage.
+To support diagnostics, maintenance, and recovery.
+To comply with safety and reliability standards (e.g., ISO 26262, DO-178C, IEC 61508).
+Be sure to define and implement requirements for the following Best Practices:
+Perform Failure Mode and Effects Analysis (FMEA) to identify potential faults and their impacts.
+Identify redundancy requirements (e.g., dual sensors, backup modules) for critical components.
+Require use of watchdog timers to detect software hangs or crashes.
+Design for graceful degradation—allow partial functionality when full operation is not possible.
+Include self-diagnostics and health monitoring features.
+Ensure fault logging and alerting mechanisms are in place and accessible.
+Fault Management requirements are used in:
+Embedded systems (e.g., avionics, automotive ECUs)
+Enterprise software (e.g., cloud services, databases)
+Industrial control systems (e.g., SCADA, robotics)
+Medical devices (e.g., infusion pumps, monitors)
+Characteristics of Fault Management Requirements
+Characteristic
+Description
+Proactive and Reactive
+Includes both fault prevention and fault response mechanisms.
+Cross-cutting
+Applies to hardware, software, and system-level behavior.
+Time-sensitive
+Often includes strict timing for detection and recovery.
+Safety-critical
+
+Essential in systems where faults can lead to harm or failure.
+Testable
+Must be verifiable through simulation, testing, or monitoring.
+Traceable
+Should be linked to risk assessments and system-level requirements.
+Examples of Fault Management Requirements
+Hardware Fault Management
+The system shall detect power supply failures and switch to backup power within 100 ms
+.
+The system shall isolate a faulty sensor and continue operation using redundant inputs
+.
+The system shall log all hardware faults with timestamps and severity levels
+.
+Software Fault Management
+The application shall restart the data processing module if it fails to respond within 5 seconds
+.
+The system shall validate all input data and reject malformed packets to prevent buffer overflows
+.
+The software shall enter a safe state if a critical exception is thrown during runtime
+.",PARTLY,Hemadharshinii,Does not specify which corrective action is appropriate for a main-engine failure,YES,
+C009,SFMC-REQ-006,The autopilot shall deliver the spacecraft reasonably close to the selected destination.,QUALITY_ISSUE,"VAGUE_CRITERION: The requirement uses the phrase ""reasonably close"" without defining what distance or tolerance is acceptable. This vagueness makes the requirement unmeasurable and unverifiable as stated.","3.1 Navigation: ""SFMC-REQ-006 — Autopilot Arrival
+The autopilot shall deliver the spacecraft reasonably close to the selected destination."" | 11. Open Items: ""2. Definition of an acceptable distance from a selected destination.""",NASA-HDBK-2203 topic 5.09 §3 (Guidance),"3. Guidance
+Writing a Software Requirements Specification (SRS) is a fundamental step in the software development lifecycle. The SRS provides a clear, standardized, and structured definition of what the software must accomplish to meet user and system goals. It emphasizes functionality, behavior, and constraints while acting as a bridge between stakeholders, developers, and testers. An SRS also serves as the authoritative reference for all subsequent development and lifecycle processes, which underscores its criticality. The following guidance incorporates best practices, industry standards, and lessons learned to ensure clarity, completeness, adaptability, and traceability in software projects—particularly in complex, safety-critical environments.
+When writing the SRS, it is important to capture specific, key information. Detailed guidance for capturing that information is provided in the sections below. Other sections, not listed below, that may be included in an SRS are:
+Audience, organization and contents of the SRS.
+Definitions, acronyms, abbreviations specific to the SRS.
+Summary of history of system development, operation, maintenance.
+Project sponsor, acquirer, user, developer, and support agencies.
+Current and planned operating sites.
+References.
+Appendices for supporting information like mockups, data models, or glossary.
+Because requirements change and evolve over the life of the project, the SRS is typically revised as the project progresses. Guidance for managing these changes can be found in
+SWE-053 - Manage Requirements Changes
+of this Handbook. Guidance for baselining and updating the SRS in preparation for life cycle milestone reviews can be found in Topic
+7.08 - Maturity of Life Cycle Products at Milestone Reviews
+in this Handbook. Data on requirements volatility is tracked in the Software Metrics Report (see
+SWE-200 - Software Requirements Volatility Metrics
+for additional information).
+
+The following sections provide detailed guidance for implementing the Minimum Recommended Content of an SRS, highlighting examples, tips, and best practices for writing effective requirements.",PARTLY,Hemadharshinii,Does not specifically state the measurable acceptance criterion described in the finding,PARTLY,The clause asks for clarity but gives no rule for measuring arrival distance.
+C010,SFMC-REQ-006,The autopilot shall deliver the spacecraft reasonably close to the selected destination.,QUALITY_ISSUE,ALLOCATION_UNCLEAR: The requirement states that the autopilot shall deliver the spacecraft close to the destination but does not explicitly allocate this function to software or clarify the software's role versus hardware or other subsystems.,"3.1 Navigation: ""SFMC-REQ-005 — Autopilot
+When Autopilot mode is enabled, the SFMC shall control the spacecraft propulsion system to follow the selected route.
+
+SFMC-REQ-006 — Autopilot Arrival
+The autopilot shall deliver the spacecraft reasonably close to the selected destination."" | 1.3 Operational Modes: ""3. Autopilot — the SFMC controls the spacecraft toward a pilot-selected destination.""",NPR 7150.2D 4.1.3 (SWE-051),"The project manager shall perform software requirements analysis based on flowed-down and derived requirements from the top-level systems engineering requirements, safety and reliability analyses, and the hardware specifications and design.",PARTLY,Hemadharshinii,Does not explicitly require the software-versus-hardware allocation clarification stated in the finding,NO,The clause lists inputs for requirements analysis. It gives no rule for assigning the autopilot function to software or hardware.
+C011,SFMC-REQ-021,The SFMC shall respond quickly to dangerous threats.,QUALITY_ISSUE,"ALLOCATION_UNCLEAR: The requirement does not clarify whether the response to dangerous threats is fully software-controlled or involves hardware or operator actions, nor does it specify timing constraints or coordination with other subsystems.","3.4 Defensive Systems: ""SFMC-REQ-021 — Defensive Response
+The SFMC shall respond quickly to dangerous threats.""",NPR 7150.2D 4.1.4 (SWE-184),"The project manager shall include software related safety constraints, controls, mitigations, and assumptions between the hardware, operator, and software in the software requirements documentation.",YES,Hemadharshinii,"Requires software-related safety constraints, controls, mitigations, and assumptions between hardware, operator, and software to be documented",PARTLY,"The clause covers safety constraints across software, hardware, and the operator. It gives no explicit timing rule."
+C012,SFMC-REQ-037,The SFMC shall respond to pilot commands without noticeable delay.,QUALITY_ISSUE,VAGUE_CRITERION: The requirement states that the SFMC shall respond to pilot commands without noticeable delay but does not specify what constitutes a 'noticeable delay'. This makes the requirement vague and untestable as there is no quantitative or qualitative criterion for acceptable response time.,"§11. Open Items: ""8. Maximum acceptable response time for pilot commands."" | §5. Performance Requirements: ""SFMC-REQ-037 — Pilot Command Response
+The SFMC shall respond to pilot commands without noticeable delay.""",NASA-HDBK-2203 topic 5.09 §3.2.2.1 (Guidance),"3.2.2.1       Performance and Timing Requirements
+Performance and timing requirements specify measurable capacities and manageable volumes of activities for the system i.e., how fast or efficiently the system operates.
+Performance requirements
+define the acceptable limits for the system’s operational behavior under specific conditions. These constraints ensure the system meets expectations for speed, responsiveness, scalability, and resource usage.
+Timing Requirements
+focus specifically on time-related behavior, such as deadlines, latency, and real-time constraints.
+Identify Performance and Timing Requirements to:
+Ensure system responsiveness and reliability under expected and peak loads.
+Define measurable benchmarks for system performance.
+Guide architecture and design decisions to meet performance goals (e.g., need for load balancing, caching).
+Support scalability planning for future growth.
+Prevent bottlenecks and system failures under load.
+Enable performance testing and validation.
+Ensure compliance with real-time or mission-critical timing constraints.
+When capturing these requirements, define any requirements for speed, capacity, efficiency, and responsiveness. Consider including the following:
+Number of simultaneous users to be supported.
+Number of concurrent transactions and/or tasks to be supported.
+Amount of data to be processed within a specified time period (normal and peak loads).
+System response times.
+Failure recovery times.
+Output data availability.
+External hardware interface timing.
+Command execution timing.
+Maximum bandwidth throughput or capacity.
+Performance and Timing Requirements give the design team a set of parameters in which to design the software solution. These requirements are used to:
+Set quantitative targets for system behavior.
+Define acceptable thresholds for time-sensitive operations (e.g., latency, throughput, and resource usage.)
+Guide design trade-offs (e.g., speed vs. accuracy).
+
+Establish performance baselines for testing and validation.
+Examples of Performance and Timing Requirements
+Type
+Requirement Example
+Response Time
+The system shall respond to user input within 1.5 seconds 95% of the time under normal load.
+Throughput
+The system shall handle up to 1000 telemetry data points per second with no more than 2% packet loss under peak load.
+Latency
+Data packets shall be transmitted with a maximum latency of 50 milliseconds.
+Deadline
+The system shall complete sensor data processing within 100 ms of receipt.
+Real-Time Constraint
+The control system shall update actuator positions every 10 ms.
+Startup Time
+The application shall initialize and be ready for use within 5 seconds.
+Capacity
+The system shall support 1,000 concurrent users without degradation",YES,Hemadharshinii,"Clause explicitly calls for measurable performance limits, response times, latency, and timing requirements; this directly supports flagging ""without noticeably delay""",YES,
+C013,SFMC-REQ-037,The SFMC shall respond to pilot commands without noticeable delay.,QUALITY_ISSUE,"VAGUE_CRITERION: The requirement uses the phrase ""without noticeable delay"" which is subjective and not quantifiable. There is no defined maximum acceptable response time or measurable criterion to verify compliance.","Section 11. Open Items, item 8: ""8. Maximum acceptable response time for pilot commands.""",NASA-HDBK-2203 topic 5.09 §3.2.2.1 (Guidance),"3.2.2.1       Performance and Timing Requirements
+Performance and timing requirements specify measurable capacities and manageable volumes of activities for the system i.e., how fast or efficiently the system operates.
+Performance requirements
+define the acceptable limits for the system’s operational behavior under specific conditions. These constraints ensure the system meets expectations for speed, responsiveness, scalability, and resource usage.
+Timing Requirements
+focus specifically on time-related behavior, such as deadlines, latency, and real-time constraints.
+Identify Performance and Timing Requirements to:
+Ensure system responsiveness and reliability under expected and peak loads.
+Define measurable benchmarks for system performance.
+Guide architecture and design decisions to meet performance goals (e.g., need for load balancing, caching).
+Support scalability planning for future growth.
+Prevent bottlenecks and system failures under load.
+Enable performance testing and validation.
+Ensure compliance with real-time or mission-critical timing constraints.
+When capturing these requirements, define any requirements for speed, capacity, efficiency, and responsiveness. Consider including the following:
+Number of simultaneous users to be supported.
+Number of concurrent transactions and/or tasks to be supported.
+Amount of data to be processed within a specified time period (normal and peak loads).
+System response times.
+Failure recovery times.
+Output data availability.
+External hardware interface timing.
+Command execution timing.
+Maximum bandwidth throughput or capacity.
+Performance and Timing Requirements give the design team a set of parameters in which to design the software solution. These requirements are used to:
+Set quantitative targets for system behavior.
+Define acceptable thresholds for time-sensitive operations (e.g., latency, throughput, and resource usage.)
+Guide design trade-offs (e.g., speed vs. accuracy).
+
+Establish performance baselines for testing and validation.
+Examples of Performance and Timing Requirements
+Type
+Requirement Example
+Response Time
+The system shall respond to user input within 1.5 seconds 95% of the time under normal load.
+Throughput
+The system shall handle up to 1000 telemetry data points per second with no more than 2% packet loss under peak load.
+Latency
+Data packets shall be transmitted with a maximum latency of 50 milliseconds.
+Deadline
+The system shall complete sensor data processing within 100 ms of receipt.
+Real-Time Constraint
+The control system shall update actuator positions every 10 ms.
+Startup Time
+The application shall initialize and be ready for use within 5 seconds.
+Capacity
+The system shall support 1,000 concurrent users without degradation",YES,Hemadharshinii,"Clause explicitly says to define measurable benchmarks and response times, supporting the finding that the phrase is subjective and unquantified",YES,
+C014,SFMC-REQ-037,The SFMC shall respond to pilot commands without noticeable delay.,QUALITY_ISSUE,"PHRASE ""without noticeable delay"": Response time is subjective.","SFMC-REQ-037: ""without noticeable delay""",NPR 7150.2D 4.1.2 (SWE-050),"The project manager shall establish, capture, record, approve, and maintain software requirements, including requirements for COTS, GOTS, MOTS, OSS, or reused software components, as part of the technical specification.
+
+Note: The software technical requirements definition process is used to transform the baselined stakeholder expectations into unique, quantitative, and measurable technical software requirements that can be used for defining a design solution for the software end products and related enabling products. This process also includes validation of the requirements to ensure that the requirements are well-formed (clear and unambiguous), complete (agrees with customer and stakeholder needs and expectations), consistent (conflict free), and individually verifiable and traceable to a higher level requirement. Recommended content for a software specification can be found in NASA-HDBK-2203.",YES,Hemadharshinii,"Need quantitative, measurable, clear, and verifiable measurements; ""without noticeable delay"" does not provide a measurable response-time limit",YES,
+C015,SFMC-REQ-006,The autopilot shall deliver the spacecraft reasonably close to the selected destination.,QUALITY_ISSUE,"PHRASE ""reasonably close"": Define an acceptable arrival distance.","SFMC-REQ-006: ""reasonably close""",NASA-HDBK-2203 topic 5.09 §1.b (Minimum Recommended Content),"b.
+Computer Software Configuration Item (CSCI) requirements
+– The CSCI requirements section is the core of the SRS, encompassing both functional and non-functional requirements for the software product. Each requirement should be specific, testable, and traceable. Provide requirements for each of the following requirement types:
+Functional Requirements
+– Define the software's behavior and operations in detail, including any specific conditions or constraints. This includes, but is not limited to:
+General Functional Requirements
+.
+Required States and Modes
+.
+Internal and External Data Requirements
+.
+Safety Requirements
+.
+Control System Requirements
+.
+Algorithm Requirements
+.
+Input/Output (I/O) Requirements
+, including data validation and error handling.
+Security and Privacy Requirements
+.
+Fault Management Requirements
+(hardware and software).
+Operating System Requirements
+.
+Board Support Package Requirements
+.
+Partitioning Requirements
+.
+Fault Tolerance and Common Mode Requirements
+.
+Non-Functional Requirements
+– Describe the software characteristics that impact how the software operates and behaves. Include:
+Performance and Timing Requirements
+– Include latency, throughput, response time, and other performance constraints.
+Software Quality Attributes
+– Specify quality characteristics for the -ilities (i.e., reliability, maintainability, availability, scalability, etc.).
+Design and Implementation Constraints
+– Highlight any constraints and limitations imposed by the system, hardware, standards, compliance, regulations, or tools.
+Computer Hardware Resource Utilization
+– Define memory, processor, storage, and other resource requirements.
+Interface Requirements
+– Detail the necessary interactions the software will have with systems, users, and devices for the following types of interfaces:
+External Software Interfaces
+– Describe how the software system interacts with external entities.
+Internal Software Interfaces
+– Identify interfaces between software components.
+
+User Interfaces
+– Specify how end-users will interact with the software, including accessibility considerations.
+System Interfaces
+– Detail interdependencies with system features or configurations.
+Hardware Interfaces
+– Describe how the software system interacts with the hardware components.
+Communication Interfaces
+– Specify protocols, data formats, and network requirements.
+Services Interfaces
+– Include requirements for connections to web services, APIs, or cloud platforms.
+User Requirements
+– Define user-specific needs, focusing on usability, personalization, and human-machine interaction.",YES,Hemadharshinii,"Requires specific, testable requirements and includes performance/timing constraints, supporting the need to define an acceptable arrival distance",YES,
+C016,SFMC-REQ-021,The SFMC shall respond quickly to dangerous threats.,QUALITY_ISSUE,ALLOCATION_UNCLEAR: The requirement does not clarify whether the response to dangerous threats is purely a software responsibility or involves hardware or operator actions. The roles and interactions are not defined.,"3.4 Defensive Systems: ""SFMC-REQ-021 — Defensive Response
+The SFMC shall respond quickly to dangerous threats.""",NPR 7150.2D 4.1.4 (SWE-184),"The project manager shall include software related safety constraints, controls, mitigations, and assumptions between the hardware, operator, and software in the software requirements documentation.",YES,Hemadharshinii,"Need to document the relationships and assumptions among software, hardware, and operator responsibilities",PARTLY,"The clause covers safety interactions but does not require assigning the entire threat response to software, hardware, or the operator."
+C017,SFMC-REQ-010,"If the SFMC detects a failure of a main engine, it shall notify the pilot and take appropriate corrective action.",QUALITY_ISSUE,"PHRASE ""appropriate corrective action"": Define the required corrective action.","SFMC-REQ-010: ""appropriate corrective action""",NPR 7150.2D 4.1.2 (SWE-050),"The project manager shall establish, capture, record, approve, and maintain software requirements, including requirements for COTS, GOTS, MOTS, OSS, or reused software components, as part of the technical specification.
+
+Note: The software technical requirements definition process is used to transform the baselined stakeholder expectations into unique, quantitative, and measurable technical software requirements that can be used for defining a design solution for the software end products and related enabling products. This process also includes validation of the requirements to ensure that the requirements are well-formed (clear and unambiguous), complete (agrees with customer and stakeholder needs and expectations), consistent (conflict free), and individually verifiable and traceable to a higher level requirement. Recommended content for a software specification can be found in NASA-HDBK-2203.",YES,Hemadharshinii,"Requires clear, measurable, and verifiable software requiremens, supporting the need to define ""appropriate corrective action""",YES,
+C018,SFMC-REQ-006,The autopilot shall deliver the spacecraft reasonably close to the selected destination.,QUALITY_ISSUE,"VAGUE_CRITERION: The requirement uses the phrase ""reasonably close"" without defining what distance or tolerance is acceptable. This vagueness makes the requirement untestable and unverifiable as stated.","11. Open Items: ""2. Definition of an acceptable distance from a selected destination."" | 3.1 Navigation: ""SFMC-REQ-006 — Autopilot Arrival
+The autopilot shall deliver the spacecraft reasonably close to the selected destination.""",NASA-HDBK-2203 topic 5.09 §3 (Guidance),"3. Guidance
+Writing a Software Requirements Specification (SRS) is a fundamental step in the software development lifecycle. The SRS provides a clear, standardized, and structured definition of what the software must accomplish to meet user and system goals. It emphasizes functionality, behavior, and constraints while acting as a bridge between stakeholders, developers, and testers. An SRS also serves as the authoritative reference for all subsequent development and lifecycle processes, which underscores its criticality. The following guidance incorporates best practices, industry standards, and lessons learned to ensure clarity, completeness, adaptability, and traceability in software projects—particularly in complex, safety-critical environments.
+When writing the SRS, it is important to capture specific, key information. Detailed guidance for capturing that information is provided in the sections below. Other sections, not listed below, that may be included in an SRS are:
+Audience, organization and contents of the SRS.
+Definitions, acronyms, abbreviations specific to the SRS.
+Summary of history of system development, operation, maintenance.
+Project sponsor, acquirer, user, developer, and support agencies.
+Current and planned operating sites.
+References.
+Appendices for supporting information like mockups, data models, or glossary.
+Because requirements change and evolve over the life of the project, the SRS is typically revised as the project progresses. Guidance for managing these changes can be found in
+SWE-053 - Manage Requirements Changes
+of this Handbook. Guidance for baselining and updating the SRS in preparation for life cycle milestone reviews can be found in Topic
+7.08 - Maturity of Life Cycle Products at Milestone Reviews
+in this Handbook. Data on requirements volatility is tracked in the Software Metrics Report (see
+SWE-200 - Software Requirements Volatility Metrics
+for additional information).
+
+The following sections provide detailed guidance for implementing the Minimum Recommended Content of an SRS, highlighting examples, tips, and best practices for writing effective requirements.",PARTLY,Hemadharshinii,Clause does not explicitly prescribe a quantitative distance tolerance/threshold,,
+C019,SFMC-REQ-043,"If a spacecraft subsystem becomes unavailable, the SFMC shall continue operating using the remaining available systems whenever possible.",QUALITY_ISSUE,"PHRASE ""whenever possible"": Define when continued operation is required.","SFMC-REQ-043: ""whenever possible""",NPR 7150.2D 4.1.2 (SWE-050),"The project manager shall establish, capture, record, approve, and maintain software requirements, including requirements for COTS, GOTS, MOTS, OSS, or reused software components, as part of the technical specification.
+
+Note: The software technical requirements definition process is used to transform the baselined stakeholder expectations into unique, quantitative, and measurable technical software requirements that can be used for defining a design solution for the software end products and related enabling products. This process also includes validation of the requirements to ensure that the requirements are well-formed (clear and unambiguous), complete (agrees with customer and stakeholder needs and expectations), consistent (conflict free), and individually verifiable and traceable to a higher level requirement. Recommended content for a software specification can be found in NASA-HDBK-2203.",YES,Hemadharshinii,"Need requirements to be quantitative, measurable, and verifiable; ""whenever possible"" does not define when continued operation is required",,
+C020,SFMC-REQ-006,The autopilot shall deliver the spacecraft reasonably close to the selected destination.,QUALITY_ISSUE,ALLOCATION_UNCLEAR: The requirement states that the autopilot shall deliver the spacecraft close to the destination but does not explicitly allocate this function to software or clarify the software's role versus hardware or other subsystems.,"3.1 Navigation: ""SFMC-REQ-005 — Autopilot
+When Autopilot mode is enabled, the SFMC shall control the spacecraft propulsion system to follow the selected route.
+
+SFMC-REQ-006 — Autopilot Arrival
+The autopilot shall deliver the spacecraft reasonably close to the selected destination."" | 1.3 Operational Modes: ""3. Autopilot — the SFMC controls the spacecraft toward a pilot-selected destination.""",NASA-HDBK-2203 topic 5.09 §3.1.2 (Guidance),"3.1.2     Scope
+Describe the software product under development, including the scope of its goals, functions, and limitations. Highlight its relationship with the larger system or mission objectives. Discuss the problem domain and how the software addresses specific user needs.
+Example: ""The software will allow ground controllers to monitor spacecraft telemetry in real-time and send corrective commands. The system will operate with a maximum latency of 5 seconds under nominal conditions but will not perform onboard diagnostics, as these are managed at the subsystem level.""",YES,Hemadharshinii,"Clause requires SRS to describe the software product's goals, functions, limitations, and relationship to larger system objectives, supporting clarification of the autopilot's software role",,
+C021,SFMC-REQ-021,The SFMC shall respond quickly to dangerous threats.,QUALITY_ISSUE,"UNSPECIFIED_RESPONSE: The requirement does not specify what constitutes the 'response' to dangerous threats, leaving the expected software behavior undefined.","3.4 Defensive Systems: ""SFMC-REQ-021 — Defensive Response
+The SFMC shall respond quickly to dangerous threats.""",NASA-HDBK-2203 topic 5.09 §3.2.1.4 (Guidance),"3.2.1.4       Safety Requirements
+While the SRS is not required to have a specific section that addresses the safety requirements, safety requirements are to be included in the SRS and designated (marked) as safety requirements.
+Software Safety Requirements define how the software must behave to prevent, detect, mitigate, or respond to hazardous conditions that could lead to injury, loss of life, environmental damage, or significant property loss. They are derived from the hazard analyses, system safety requirements, safety standards (e.g., ISO 26262, DO-178C, IEC 61508), program specification, risk assessments, vehicle or facility requirements, and interface requirements. See also Topic
+8.10 - Facility Software Safety Considerations
+.
+Software Safety Requirements define the conditions, constraints, and behaviors necessary to avoid or mitigate hazards and reduce risk to an acceptable level.
+SWE-134 - Safety-Critical Software Design Requirements
+identifies the specific safety items that must be accounted for. They are:
+SWE-134 - Safety-Critical Software Design Requirements
+3.7.3 If a project has safety-critical software or mission-critical software, the project manager shall implement the following items in the software:
+a. The software is initialized, at first start and restarts, to a known safe state.
+b. The software safely transitions between all predefined known states.
+c. Termination performed by software functions is performed to a known safe state.
+d. Operator overrides of software functions require at least two independent actions by an operator.
+e. Software rejects commands received out of sequence when execution of those commands out of sequence can cause a hazard.
+f. The software detects inadvertent memory modification and recovers to a known safe state.
+g. The software performs integrity checks on inputs and outputs to/from the software system.
+h. The software performs prerequisite checks prior to the execution of safety-critical software commands.
+
+i. No single software event or action is allowed to initiate an identified hazard.
+j. The software responds to an off-nominal condition within the time needed to prevent a hazardous event.
+k. The software provides error handling.
+l. The software can place the system into a safe state.
+The Safety Requirements should also include:
+Valid and invalid modes or states of operation (See section 3.2.1.2 above)
+All software related safety constraints between the hardware, operator, and software.
+When the software, hardware or operator performs a safety critical function, document the hardware, software, and operator roles in that function, the precedence, and the failure modes as well as any known constraints, controls, mitigations, conditions, timing constraints, limits, and wear-out factors that impact how software needs to respond.
+Software Safety Requirements should be designated (marked) as safety requirements and carry a unique identification or tag for traceability purposes (see
+SWE-052 - Bidirectional Traceability
+). A way to mark and trace these requirements throughout the development and operational phases is needed to enable assessment of impacts and changes to the requirements. The unique identification or tag can be a special section in the requirements document, or a flag beside the requirement, or within a database. The method of identification is not important as long as it can be used for traceability and assessment.
+Identify Software Safety Requirements to:
+Protect human life and critical assets by ensuring safe system behavior.
+Prevent or mitigate hazards caused by software faults or failures.
+Ensure compliance with safety regulations and industry standards.
+Guide design decisions that prioritize safety-critical functionality.
+Support certification and audit processes for safety-critical systems.
+Software Safety Requirements are used to:
+Define safety-critical functions and their constraints.
+Specify fail-safe behaviors, redundancy, and error handling.
+
+Ensure traceability from hazards to software mitigations.
+Types and Examples of Software Safety Requirements
+Type
+Description
+Requirement Example
+Hazard Mitigation
+Prevent or reduce the impact of identified hazards.
+The system shall shut down the motor if temperature exceeds 100°C.
+Fail-Safe Behavior
+Define safe states in case of failure.
+The system shall enter a safe mode if communication with the central controller is lost.
+Redundancy and Monitoring
+Ensure backup or monitoring mechanisms.
+The system shall perform health checks on redundant sensors every 5 seconds.
+Error Detection and Handling
+Detect and respond to abnormal conditions.
+The system shall log and alert on checksum errors in sensor data.
+Timing and Watchdog Requirements
+Ensure timely execution of safety functions.
+The system shall reset if the main loop fails to execute within 100 ms.
+Access Control and Security
+Prevent unauthorized actions that could cause harm.
+Only authorized users shall be able to disable safety interlocks.",PARTLY,Hemadharshinii,Clause doesn't explicitly prescribe the particular response actions missing from this requirement,,
+C022,SFMC-REQ-006,The autopilot shall deliver the spacecraft reasonably close to the selected destination.,QUALITY_ISSUE,ALLOCATION_UNCLEAR: The requirement states the autopilot shall deliver the spacecraft close to the destination but does not specify how this is achieved or which software components are responsible. The allocation of this requirement to software functions or subsystems is not explicit.,"3.1 Navigation: ""SFMC-REQ-005 — Autopilot
+When Autopilot mode is enabled, the SFMC shall control the spacecraft propulsion system to follow the selected route."" | 3.1 Navigation: ""SFMC-REQ-006 — Autopilot Arrival
+The autopilot shall deliver the spacecraft reasonably close to the selected destination.""",NASA-HDBK-2203 topic 5.09 §3.1.2 (Guidance),"3.1.2     Scope
+Describe the software product under development, including the scope of its goals, functions, and limitations. Highlight its relationship with the larger system or mission objectives. Discuss the problem domain and how the software addresses specific user needs.
+Example: ""The software will allow ground controllers to monitor spacecraft telemetry in real-time and send corrective commands. The system will operate with a maximum latency of 5 seconds under nominal conditions but will not perform onboard diagnostics, as these are managed at the subsystem level.""",YES,Hemadharshinii,"Clause requires SRS to define software goals, functions, limitations, and its relationship to the larger system, supporting clarification of software responsibilities",,
+C023,SFMC-REQ-021,The SFMC shall respond quickly to dangerous threats.,QUALITY_ISSUE,VAGUE_CRITERION: The requirement uses the term 'respond quickly' without specifying measurable timing constraints or criteria for what constitutes 'quickly'. This makes the requirement ambiguous and untestable as written.,"3.4 Defensive Systems: ""SFMC-REQ-021 — Defensive Response
+The SFMC shall respond quickly to dangerous threats.""",NASA-HDBK-2203 topic 5.09 §3.2.1.4 (Guidance),"3.2.1.4       Safety Requirements
+While the SRS is not required to have a specific section that addresses the safety requirements, safety requirements are to be included in the SRS and designated (marked) as safety requirements.
+Software Safety Requirements define how the software must behave to prevent, detect, mitigate, or respond to hazardous conditions that could lead to injury, loss of life, environmental damage, or significant property loss. They are derived from the hazard analyses, system safety requirements, safety standards (e.g., ISO 26262, DO-178C, IEC 61508), program specification, risk assessments, vehicle or facility requirements, and interface requirements. See also Topic
+8.10 - Facility Software Safety Considerations
+.
+Software Safety Requirements define the conditions, constraints, and behaviors necessary to avoid or mitigate hazards and reduce risk to an acceptable level.
+SWE-134 - Safety-Critical Software Design Requirements
+identifies the specific safety items that must be accounted for. They are:
+SWE-134 - Safety-Critical Software Design Requirements
+3.7.3 If a project has safety-critical software or mission-critical software, the project manager shall implement the following items in the software:
+a. The software is initialized, at first start and restarts, to a known safe state.
+b. The software safely transitions between all predefined known states.
+c. Termination performed by software functions is performed to a known safe state.
+d. Operator overrides of software functions require at least two independent actions by an operator.
+e. Software rejects commands received out of sequence when execution of those commands out of sequence can cause a hazard.
+f. The software detects inadvertent memory modification and recovers to a known safe state.
+g. The software performs integrity checks on inputs and outputs to/from the software system.
+h. The software performs prerequisite checks prior to the execution of safety-critical software commands.
+
+i. No single software event or action is allowed to initiate an identified hazard.
+j. The software responds to an off-nominal condition within the time needed to prevent a hazardous event.
+k. The software provides error handling.
+l. The software can place the system into a safe state.
+The Safety Requirements should also include:
+Valid and invalid modes or states of operation (See section 3.2.1.2 above)
+All software related safety constraints between the hardware, operator, and software.
+When the software, hardware or operator performs a safety critical function, document the hardware, software, and operator roles in that function, the precedence, and the failure modes as well as any known constraints, controls, mitigations, conditions, timing constraints, limits, and wear-out factors that impact how software needs to respond.
+Software Safety Requirements should be designated (marked) as safety requirements and carry a unique identification or tag for traceability purposes (see
+SWE-052 - Bidirectional Traceability
+). A way to mark and trace these requirements throughout the development and operational phases is needed to enable assessment of impacts and changes to the requirements. The unique identification or tag can be a special section in the requirements document, or a flag beside the requirement, or within a database. The method of identification is not important as long as it can be used for traceability and assessment.
+Identify Software Safety Requirements to:
+Protect human life and critical assets by ensuring safe system behavior.
+Prevent or mitigate hazards caused by software faults or failures.
+Ensure compliance with safety regulations and industry standards.
+Guide design decisions that prioritize safety-critical functionality.
+Support certification and audit processes for safety-critical systems.
+Software Safety Requirements are used to:
+Define safety-critical functions and their constraints.
+Specify fail-safe behaviors, redundancy, and error handling.
+
+Ensure traceability from hazards to software mitigations.
+Types and Examples of Software Safety Requirements
+Type
+Description
+Requirement Example
+Hazard Mitigation
+Prevent or reduce the impact of identified hazards.
+The system shall shut down the motor if temperature exceeds 100°C.
+Fail-Safe Behavior
+Define safe states in case of failure.
+The system shall enter a safe mode if communication with the central controller is lost.
+Redundancy and Monitoring
+Ensure backup or monitoring mechanisms.
+The system shall perform health checks on redundant sensors every 5 seconds.
+Error Detection and Handling
+Detect and respond to abnormal conditions.
+The system shall log and alert on checksum errors in sensor data.
+Timing and Watchdog Requirements
+Ensure timely execution of safety functions.
+The system shall reset if the main loop fails to execute within 100 ms.
+Access Control and Security
+Prevent unauthorized actions that could cause harm.
+Only authorized users shall be able to disable safety interlocks.",PARTLY,Hemadharshinii,Clause does not specifically require measurably response-time limits,,
+C024,SFMC-REQ-035,The pilot shall always be able to override automatic spacecraft controls.,QUALITY_ISSUE,ALLOCATION_UNCLEAR: The requirement does not specify whether the override capability is a software-only function or involves hardware or human interface elements. The SRS does not clarify the software allocation for this requirement.,"3.6 Emergency Operation: ""SFMC-REQ-035 — Pilot Override
+The pilot shall always be able to override automatic spacecraft controls.""",NASA-HDBK-2203 topic 5.09 §3.1.2 (Guidance),"3.1.2     Scope
+Describe the software product under development, including the scope of its goals, functions, and limitations. Highlight its relationship with the larger system or mission objectives. Discuss the problem domain and how the software addresses specific user needs.
+Example: ""The software will allow ground controllers to monitor spacecraft telemetry in real-time and send corrective commands. The system will operate with a maximum latency of 5 seconds under nominal conditions but will not perform onboard diagnostics, as these are managed at the subsystem level.""",YES,Hemadharshinii,"Clause requires software product's functions, limitations, and relationship to the larger system to be described, supporting clarification of software versus hardware responsibilities",,
+C025,SFMC-REQ-010,"If the SFMC detects a failure of a main engine, it shall notify the pilot and take appropriate corrective action.",QUALITY_ISSUE,"UNSPECIFIED_RESPONSE: The requirement states that the SFMC shall take ""appropriate corrective action"" upon detecting a main engine failure but does not specify what constitutes appropriate corrective action. This lack of specificity makes the requirement ambiguous and unverifiable, as it is unclear what actions the software must perform and how to verify them.","3.2 Propulsion: ""SFMC-REQ-010 — Engine Failure
+If the SFMC detects a failure of a main engine, it shall notify the pilot and take appropriate corrective action.""",NASA-HDBK-2203 topic 5.09 §3.2.1.9 (Guidance),"3.2.1.9        Fault Management Requirements
+Fault Management Requirements define how a system must detect, isolate, report, and recover from faults (errors, failures, or abnormal conditions) in both hardware and software components. These requirements ensure that the system can continue operating safely and effectively, even when faults occur. This is critical for ensuring system resilience, reliability, and safety, especially in mission-critical or high-availability environments.
+Identify Fault Management requirements to:
+To minimize system downtime and maintain operational continuity.
+To prevent fault propagation that could lead to system-wide failures.
+To protect users, data, and equipment from harm or damage.
+To support diagnostics, maintenance, and recovery.
+To comply with safety and reliability standards (e.g., ISO 26262, DO-178C, IEC 61508).
+Be sure to define and implement requirements for the following Best Practices:
+Perform Failure Mode and Effects Analysis (FMEA) to identify potential faults and their impacts.
+Identify redundancy requirements (e.g., dual sensors, backup modules) for critical components.
+Require use of watchdog timers to detect software hangs or crashes.
+Design for graceful degradation—allow partial functionality when full operation is not possible.
+Include self-diagnostics and health monitoring features.
+Ensure fault logging and alerting mechanisms are in place and accessible.
+Fault Management requirements are used in:
+Embedded systems (e.g., avionics, automotive ECUs)
+Enterprise software (e.g., cloud services, databases)
+Industrial control systems (e.g., SCADA, robotics)
+Medical devices (e.g., infusion pumps, monitors)
+Characteristics of Fault Management Requirements
+Characteristic
+Description
+Proactive and Reactive
+Includes both fault prevention and fault response mechanisms.
+Cross-cutting
+Applies to hardware, software, and system-level behavior.
+Time-sensitive
+Often includes strict timing for detection and recovery.
+Safety-critical
+
+Essential in systems where faults can lead to harm or failure.
+Testable
+Must be verifiable through simulation, testing, or monitoring.
+Traceable
+Should be linked to risk assessments and system-level requirements.
+Examples of Fault Management Requirements
+Hardware Fault Management
+The system shall detect power supply failures and switch to backup power within 100 ms
+.
+The system shall isolate a faulty sensor and continue operation using redundant inputs
+.
+The system shall log all hardware faults with timestamps and severity levels
+.
+Software Fault Management
+The application shall restart the data processing module if it fails to respond within 5 seconds
+.
+The system shall validate all input data and reject malformed packets to prevent buffer overflows
+.
+The software shall enter a safe state if a critical exception is thrown during runtime
+.",PARTLY,Hemadharshinii,Clause doesn't specify the exact corrective action required for a main-engine failure,,
+C026,SFMC-REQ-037,The SFMC shall respond to pilot commands without noticeable delay.,QUALITY_ISSUE,"PHRASE ""without noticeable delay"": Response time is subjective.","SFMC-REQ-037: ""without noticeable delay""",NASA-HDBK-2203 topic 5.09 §1.b (Minimum Recommended Content),"b.
+Computer Software Configuration Item (CSCI) requirements
+– The CSCI requirements section is the core of the SRS, encompassing both functional and non-functional requirements for the software product. Each requirement should be specific, testable, and traceable. Provide requirements for each of the following requirement types:
+Functional Requirements
+– Define the software's behavior and operations in detail, including any specific conditions or constraints. This includes, but is not limited to:
+General Functional Requirements
+.
+Required States and Modes
+.
+Internal and External Data Requirements
+.
+Safety Requirements
+.
+Control System Requirements
+.
+Algorithm Requirements
+.
+Input/Output (I/O) Requirements
+, including data validation and error handling.
+Security and Privacy Requirements
+.
+Fault Management Requirements
+(hardware and software).
+Operating System Requirements
+.
+Board Support Package Requirements
+.
+Partitioning Requirements
+.
+Fault Tolerance and Common Mode Requirements
+.
+Non-Functional Requirements
+– Describe the software characteristics that impact how the software operates and behaves. Include:
+Performance and Timing Requirements
+– Include latency, throughput, response time, and other performance constraints.
+Software Quality Attributes
+– Specify quality characteristics for the -ilities (i.e., reliability, maintainability, availability, scalability, etc.).
+Design and Implementation Constraints
+– Highlight any constraints and limitations imposed by the system, hardware, standards, compliance, regulations, or tools.
+Computer Hardware Resource Utilization
+– Define memory, processor, storage, and other resource requirements.
+Interface Requirements
+– Detail the necessary interactions the software will have with systems, users, and devices for the following types of interfaces:
+External Software Interfaces
+– Describe how the software system interacts with external entities.
+Internal Software Interfaces
+– Identify interfaces between software components.
+
+User Interfaces
+– Specify how end-users will interact with the software, including accessibility considerations.
+System Interfaces
+– Detail interdependencies with system features or configurations.
+Hardware Interfaces
+– Describe how the software system interacts with the hardware components.
+Communication Interfaces
+– Specify protocols, data formats, and network requirements.
+Services Interfaces
+– Include requirements for connections to web services, APIs, or cloud platforms.
+User Requirements
+– Define user-specific needs, focusing on usability, personalization, and human-machine interaction.",YES,Hemadharshinii,Clause requres specific and testable requirements and explicitly includes performance and timing constraints (like response time and latency),,
+C027,SFMC-REQ-021,The SFMC shall respond quickly to dangerous threats.,QUALITY_ISSUE,"VAGUE_CRITERION: The requirement uses the vague term ""quickly"" without specifying measurable timing constraints or performance criteria. This makes it untestable and ambiguous regarding what constitutes an acceptable response time.","3.4 Defensive Systems: ""SFMC-REQ-021 — Defensive Response
+The SFMC shall respond quickly to dangerous threats.""",NASA-HDBK-2203 topic 5.09 §3.2.1.4 (Guidance),"3.2.1.4       Safety Requirements
+While the SRS is not required to have a specific section that addresses the safety requirements, safety requirements are to be included in the SRS and designated (marked) as safety requirements.
+Software Safety Requirements define how the software must behave to prevent, detect, mitigate, or respond to hazardous conditions that could lead to injury, loss of life, environmental damage, or significant property loss. They are derived from the hazard analyses, system safety requirements, safety standards (e.g., ISO 26262, DO-178C, IEC 61508), program specification, risk assessments, vehicle or facility requirements, and interface requirements. See also Topic
+8.10 - Facility Software Safety Considerations
+.
+Software Safety Requirements define the conditions, constraints, and behaviors necessary to avoid or mitigate hazards and reduce risk to an acceptable level.
+SWE-134 - Safety-Critical Software Design Requirements
+identifies the specific safety items that must be accounted for. They are:
+SWE-134 - Safety-Critical Software Design Requirements
+3.7.3 If a project has safety-critical software or mission-critical software, the project manager shall implement the following items in the software:
+a. The software is initialized, at first start and restarts, to a known safe state.
+b. The software safely transitions between all predefined known states.
+c. Termination performed by software functions is performed to a known safe state.
+d. Operator overrides of software functions require at least two independent actions by an operator.
+e. Software rejects commands received out of sequence when execution of those commands out of sequence can cause a hazard.
+f. The software detects inadvertent memory modification and recovers to a known safe state.
+g. The software performs integrity checks on inputs and outputs to/from the software system.
+h. The software performs prerequisite checks prior to the execution of safety-critical software commands.
+
+i. No single software event or action is allowed to initiate an identified hazard.
+j. The software responds to an off-nominal condition within the time needed to prevent a hazardous event.
+k. The software provides error handling.
+l. The software can place the system into a safe state.
+The Safety Requirements should also include:
+Valid and invalid modes or states of operation (See section 3.2.1.2 above)
+All software related safety constraints between the hardware, operator, and software.
+When the software, hardware or operator performs a safety critical function, document the hardware, software, and operator roles in that function, the precedence, and the failure modes as well as any known constraints, controls, mitigations, conditions, timing constraints, limits, and wear-out factors that impact how software needs to respond.
+Software Safety Requirements should be designated (marked) as safety requirements and carry a unique identification or tag for traceability purposes (see
+SWE-052 - Bidirectional Traceability
+). A way to mark and trace these requirements throughout the development and operational phases is needed to enable assessment of impacts and changes to the requirements. The unique identification or tag can be a special section in the requirements document, or a flag beside the requirement, or within a database. The method of identification is not important as long as it can be used for traceability and assessment.
+Identify Software Safety Requirements to:
+Protect human life and critical assets by ensuring safe system behavior.
+Prevent or mitigate hazards caused by software faults or failures.
+Ensure compliance with safety regulations and industry standards.
+Guide design decisions that prioritize safety-critical functionality.
+Support certification and audit processes for safety-critical systems.
+Software Safety Requirements are used to:
+Define safety-critical functions and their constraints.
+Specify fail-safe behaviors, redundancy, and error handling.
+
+Ensure traceability from hazards to software mitigations.
+Types and Examples of Software Safety Requirements
+Type
+Description
+Requirement Example
+Hazard Mitigation
+Prevent or reduce the impact of identified hazards.
+The system shall shut down the motor if temperature exceeds 100°C.
+Fail-Safe Behavior
+Define safe states in case of failure.
+The system shall enter a safe mode if communication with the central controller is lost.
+Redundancy and Monitoring
+Ensure backup or monitoring mechanisms.
+The system shall perform health checks on redundant sensors every 5 seconds.
+Error Detection and Handling
+Detect and respond to abnormal conditions.
+The system shall log and alert on checksum errors in sensor data.
+Timing and Watchdog Requirements
+Ensure timely execution of safety functions.
+The system shall reset if the main loop fails to execute within 100 ms.
+Access Control and Security
+Prevent unauthorized actions that could cause harm.
+Only authorized users shall be able to disable safety interlocks.",PARTLY,Hemadharshinii,"Clause supports defining behavior for hazardous conditions, but the cited text does not directly establish a measurable timing requirement",,
+C028,SFMC-REQ-021,The SFMC shall respond quickly to dangerous threats.,QUALITY_ISSUE,"PHRASE ""quickly"": Specify a measurable response-time limit.","SFMC-REQ-021: ""quickly""",NASA-HDBK-2203 topic 5.09 §1.b (Minimum Recommended Content),"b.
+Computer Software Configuration Item (CSCI) requirements
+– The CSCI requirements section is the core of the SRS, encompassing both functional and non-functional requirements for the software product. Each requirement should be specific, testable, and traceable. Provide requirements for each of the following requirement types:
+Functional Requirements
+– Define the software's behavior and operations in detail, including any specific conditions or constraints. This includes, but is not limited to:
+General Functional Requirements
+.
+Required States and Modes
+.
+Internal and External Data Requirements
+.
+Safety Requirements
+.
+Control System Requirements
+.
+Algorithm Requirements
+.
+Input/Output (I/O) Requirements
+, including data validation and error handling.
+Security and Privacy Requirements
+.
+Fault Management Requirements
+(hardware and software).
+Operating System Requirements
+.
+Board Support Package Requirements
+.
+Partitioning Requirements
+.
+Fault Tolerance and Common Mode Requirements
+.
+Non-Functional Requirements
+– Describe the software characteristics that impact how the software operates and behaves. Include:
+Performance and Timing Requirements
+– Include latency, throughput, response time, and other performance constraints.
+Software Quality Attributes
+– Specify quality characteristics for the -ilities (i.e., reliability, maintainability, availability, scalability, etc.).
+Design and Implementation Constraints
+– Highlight any constraints and limitations imposed by the system, hardware, standards, compliance, regulations, or tools.
+Computer Hardware Resource Utilization
+– Define memory, processor, storage, and other resource requirements.
+Interface Requirements
+– Detail the necessary interactions the software will have with systems, users, and devices for the following types of interfaces:
+External Software Interfaces
+– Describe how the software system interacts with external entities.
+Internal Software Interfaces
+– Identify interfaces between software components.
+
+User Interfaces
+– Specify how end-users will interact with the software, including accessibility considerations.
+System Interfaces
+– Detail interdependencies with system features or configurations.
+Hardware Interfaces
+– Describe how the software system interacts with the hardware components.
+Communication Interfaces
+– Specify protocols, data formats, and network requirements.
+Services Interfaces
+– Include requirements for connections to web services, APIs, or cloud platforms.
+User Requirements
+– Define user-specific needs, focusing on usability, personalization, and human-machine interaction.",YES,Hemadharshinii,Clause requres specific and testable requirements and explicitly includes response-time and other performance constraints,,
+C029,SFMC-REQ-043,"If a spacecraft subsystem becomes unavailable, the SFMC shall continue operating using the remaining available systems whenever possible.",QUALITY_ISSUE,"PHRASE ""whenever possible"": Define when continued operation is required.","SFMC-REQ-043: ""whenever possible""",NASA-HDBK-2203 topic 5.09 §1.b (Minimum Recommended Content),"b.
+Computer Software Configuration Item (CSCI) requirements
+– The CSCI requirements section is the core of the SRS, encompassing both functional and non-functional requirements for the software product. Each requirement should be specific, testable, and traceable. Provide requirements for each of the following requirement types:
+Functional Requirements
+– Define the software's behavior and operations in detail, including any specific conditions or constraints. This includes, but is not limited to:
+General Functional Requirements
+.
+Required States and Modes
+.
+Internal and External Data Requirements
+.
+Safety Requirements
+.
+Control System Requirements
+.
+Algorithm Requirements
+.
+Input/Output (I/O) Requirements
+, including data validation and error handling.
+Security and Privacy Requirements
+.
+Fault Management Requirements
+(hardware and software).
+Operating System Requirements
+.
+Board Support Package Requirements
+.
+Partitioning Requirements
+.
+Fault Tolerance and Common Mode Requirements
+.
+Non-Functional Requirements
+– Describe the software characteristics that impact how the software operates and behaves. Include:
+Performance and Timing Requirements
+– Include latency, throughput, response time, and other performance constraints.
+Software Quality Attributes
+– Specify quality characteristics for the -ilities (i.e., reliability, maintainability, availability, scalability, etc.).
+Design and Implementation Constraints
+– Highlight any constraints and limitations imposed by the system, hardware, standards, compliance, regulations, or tools.
+Computer Hardware Resource Utilization
+– Define memory, processor, storage, and other resource requirements.
+Interface Requirements
+– Detail the necessary interactions the software will have with systems, users, and devices for the following types of interfaces:
+External Software Interfaces
+– Describe how the software system interacts with external entities.
+Internal Software Interfaces
+– Identify interfaces between software components.
+
+User Interfaces
+– Specify how end-users will interact with the software, including accessibility considerations.
+System Interfaces
+– Detail interdependencies with system features or configurations.
+Hardware Interfaces
+– Describe how the software system interacts with the hardware components.
+Communication Interfaces
+– Specify protocols, data formats, and network requirements.
+Services Interfaces
+– Include requirements for connections to web services, APIs, or cloud platforms.
+User Requirements
+– Define user-specific needs, focusing on usability, personalization, and human-machine interaction.",YES,Hemadharshinii,"Clause requires specific and testable functional requirements, supporting the need to define the conditions under which continue operation is required",,
+C030,SFMC-REQ-035,The pilot shall always be able to override automatic spacecraft controls.,QUALITY_ISSUE,"MISSING_QUALIFICATION_PROVISIONS: The requirement does not specify how the pilot override capability will be verified or validated, such as through testing or demonstration.","SFMC-REQ-035: ""The pilot shall always be able to override automatic spacecraft controls.""",NASA-HDBK-2203 topic 5.09 §1.c (Minimum Recommended Content),"c.
+Qualification Provisions
+– Specify how the software requirements will be verified and validated during the development lifecycle. Include the qualification methods: Demonstration, Testing, Analysis, Inspection.",YES,Hemadharshinii,Clause requires verification and validation provisions and identifies testing and demonstration as qualification methods,,
+C031,SFMC-REQ-006,The autopilot shall deliver the spacecraft reasonably close to the selected destination.,QUALITY_ISSUE,"PHRASE ""reasonably close"": Define an acceptable arrival distance.","SFMC-REQ-006: ""reasonably close""",NPR 7150.2D 4.1.2 (SWE-050),"The project manager shall establish, capture, record, approve, and maintain software requirements, including requirements for COTS, GOTS, MOTS, OSS, or reused software components, as part of the technical specification.
+
+Note: The software technical requirements definition process is used to transform the baselined stakeholder expectations into unique, quantitative, and measurable technical software requirements that can be used for defining a design solution for the software end products and related enabling products. This process also includes validation of the requirements to ensure that the requirements are well-formed (clear and unambiguous), complete (agrees with customer and stakeholder needs and expectations), consistent (conflict free), and individually verifiable and traceable to a higher level requirement. Recommended content for a software specification can be found in NASA-HDBK-2203.",YES,Hemadharshinii,"""reasonably close"" is unmeasurable and unverifiable without a defined threshold/tolerance",,
+C032,SFMC-REQ-006,The autopilot shall deliver the spacecraft reasonably close to the selected destination.,QUALITY_ISSUE,"VAGUE_CRITERION: The requirement uses the phrase ""reasonably close"" without defining what distance or tolerance is acceptable. This vagueness makes the requirement untestable and unverifiable as stated.","11. Open Items: ""2. Definition of an acceptable distance from a selected destination."" | 3.1 Navigation: ""SFMC-REQ-006 — Autopilot Arrival
+The autopilot shall deliver the spacecraft reasonably close to the selected destination.""",NPR 7150.2D 4.1.2 (SWE-050),"The project manager shall establish, capture, record, approve, and maintain software requirements, including requirements for COTS, GOTS, MOTS, OSS, or reused software components, as part of the technical specification.
+
+Note: The software technical requirements definition process is used to transform the baselined stakeholder expectations into unique, quantitative, and measurable technical software requirements that can be used for defining a design solution for the software end products and related enabling products. This process also includes validation of the requirements to ensure that the requirements are well-formed (clear and unambiguous), complete (agrees with customer and stakeholder needs and expectations), consistent (conflict free), and individually verifiable and traceable to a higher level requirement. Recommended content for a software specification can be found in NASA-HDBK-2203.",YES,Hemadharshinii,"""reasonably close"" is unmeasurable and unverifiable without a defined threshold/tolerance",,
+C033,SFMC-REQ-035,The pilot shall always be able to override automatic spacecraft controls.,QUALITY_ISSUE,"UNDEFINED_TERM: The requirement uses the term ""automatic spacecraft controls"" without defining what specific controls or systems are included under this term. The SRS does not provide a clear definition or scope for ""automatic spacecraft controls,"" which leads to ambiguity in implementation and verification.","SFMC-REQ-035: ""The pilot shall always be able to override automatic spacecraft controls."" | 1.2 System Overview: ""The spacecraft contains the following major subsystems:
+
+- Mission Computer
+- Navigation System
+- Propulsion System
+- Weapons System
+- Defensive Systems
+- Communications System
+- Pilot Display and Controls
+- Vehicle Health Monitoring System"" | 1.3 Operational Modes: ""The spacecraft supports the following operating modes:
+
+1. Standby — spacecraft is powered but not performing a mission.
+2. Manual Flight — the pilot directly controls spacecraft movement.
+3. Autopilot — the SFMC controls the spacecraft toward a pilot-selected destination.
+4. Combat — targeting and defensive functions are enabled.
+5. Emergency — the SFMC prioritizes crew survival and spacecraft recovery.""",NASA-HDBK-2203 topic 5.09 §3.1.2 (Guidance),"3.1.2     Scope
+Describe the software product under development, including the scope of its goals, functions, and limitations. Highlight its relationship with the larger system or mission objectives. Discuss the problem domain and how the software addresses specific user needs.
+Example: ""The software will allow ground controllers to monitor spacecraft telemetry in real-time and send corrective commands. The system will operate with a maximum latency of 5 seconds under nominal conditions but will not perform onboard diagnostics, as these are managed at the subsystem level.""",YES,Hemadharshinii,"Need to describe the software product's scope, goals, functions, and limitations; Clarify what ""automatic spacecraft controls"" includes",,
